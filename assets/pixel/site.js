@@ -99,7 +99,7 @@ lang.onclick=()=>{
   try{localStorage.setItem('yi-locale',zh?'zh':'en')}catch{}
   if(anchor)scrollBy(0,anchor.getBoundingClientRect().top-y);
 };
-const dialog=document.querySelector('dialog'), canvas=dialog.querySelector('.canvas'), image=canvas.querySelector('img');
+const dialog=document.querySelector('dialog[aria-labelledby=fig-title]'), canvas=dialog.querySelector('.canvas'), image=canvas.querySelector('img');
 document.querySelectorAll('[data-figure]').forEach(link=>{
   link.addEventListener('click',e=>{
     if(!dialog.showModal||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;

@@ -205,3 +205,73 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:370px){.navbar{gap:9px}.control{font-size:13px;padding:4px 7px}h1{font-size:30px}.brand{font-size:17px}.sectionbar .textlink{width:100%}}
 @media print{header,.scene,.contacts,#filters,.figure,footer .top,dialog{display:none}.hero,.work{display:block}article,#list li{break-inside:avoid}body,footer{background:white;color:black}}
+
+/* Pixel marks for conference distinctions. */
+.venue .award{display:flex;align-items:center;gap:6px;margin-top:5px;color:var(--ink);font:700 14px/1.4 var(--sans)}
+.award .ico{width:21px;height:21px}
+.alias{font-size:.93rem;color:var(--dim);margin-bottom:4px}
+
+/* The hit areas follow the drawing's 244 x 156 grid. */
+.scene{position:relative}
+#landscape{display:block;width:100%;height:auto}
+#lake-controls{position:absolute;inset:0}
+#lake-controls button{position:absolute;padding:0;border:0;min-width:36px;min-height:36px;background:none;transform:translate(-50%,-50%);display:grid;place-items:center;touch-action:manipulation}
+#lake-controls button:focus-visible{outline:3px solid var(--paper);box-shadow:0 0 0 6px var(--ink);outline-offset:0}
+#lake-controls button span,#hint{white-space:nowrap;font:600 14px/1.4 var(--sans);color:var(--paper);background:var(--ink);padding:4px 9px;box-shadow:2px 2px var(--gold);pointer-events:none;position:absolute;z-index:1;left:50%;transform:translateX(-50%)}
+#lake-controls button span{bottom:calc(100% + 5px);visibility:hidden}
+#lake-controls button:focus-visible span{visibility:visible}
+#lake-controls #camera span{left:0;transform:none}
+#lake-controls #tower span{left:60%;transform:translateX(-63%)}
+#hint{top:1%;text-align:center;max-width:98%;white-space:normal;width:max-content}
+#hint:empty,#lake-controls:has(#hint:not(:empty)) button span{display:none}
+#sun{left:52%;top:35%;width:22%;height:33%;border-radius:50%}
+#tower{left:73%;top:50%;width:15%;height:37%}
+#boat{left:41%;top:79%;width:16%;height:18%}
+#camera{left:19%;top:89%;width:13%;height:20%}
+#camera svg{width:72%;height:auto;filter:drop-shadow(2px 2px #192f39)}
+#camera:focus-visible svg,#camera:hover svg{transform:translateY(-3px)}
+@media (hover:hover){
+ #lake-controls button:hover span{visibility:visible}
+}
+#leap,#tune{display:none;position:absolute;pointer-events:none}
+#leap{width:9%;left:53%;top:69%}
+#leap svg{width:100%;height:auto}
+#leap.jump,#tower[aria-pressed=true]~#tune{display:block}
+#tune{top:24%;left:77%;color:#fff3bb;font:bold 25px/1 var(--sans);text-shadow:2px 2px #193633,-1px -1px #193633}
+@media(prefers-reduced-motion:no-preference){
+ #leap.jump{animation:breach 1.75s linear both}
+ #tune{animation:drift 1.4s steps(10) 5}
+ @keyframes breach{
+  0%,100%{transform:translate(-120%,90%) rotate(-55deg);opacity:0}
+  12%{transform:translate(-85%,10%) rotate(-40deg);opacity:1}
+  26%{transform:translate(-50%,-48%) rotate(-25deg)}
+  40%{transform:translate(-15%,-78%) rotate(-10deg)}
+  52%{transform:translate(15%,-81%) rotate(6deg)}
+  65%{transform:translate(50%,-62%) rotate(22deg)}
+  78%{transform:translate(85%,-20%) rotate(36deg)}
+  90%{transform:translate(115%,42%) rotate(50deg);opacity:1}
+  100%{transform:translate(140%,100%) rotate(65deg);opacity:0}
+ }
+ @keyframes drift{from{transform:translateY(50%)}to{transform:translateY(-70%);opacity:0}}
+}
+#photo{width:min(640px,94vw);padding:0 16px 16px}
+#photo .dialogtop{justify-content:space-between;padding:14px 0;flex-wrap:nowrap}
+#photo-title{width:auto;font:700 16px var(--mono)}
+#photo-title svg{width:26px}
+#print{display:block;width:100%;height:auto;border:1px solid var(--rule);image-rendering:pixelated}
+.lens{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;font-size:14px}
+.lens button{padding:6px 9px;border:1px solid var(--ink);font:600 14px var(--mono);min-height:38px}
+.lens button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.lens a{margin-left:auto;font-weight:700;padding:6px}
+button.mosaic-key{font:inherit;color:inherit;padding:0;border:0;background:none;text-decoration:underline dotted var(--teal);text-underline-offset:4px}
+button.mosaic-key:is(:hover,[aria-expanded=true]){color:var(--red)}
+#questions{margin:14px 0 18px;display:flex;align-items:center;gap:18px}
+#questions img{background:#172b38;image-rendering:pixelated;width:min(55%,434px);height:auto}
+#questions figcaption{font-size:1rem;color:var(--dim)}
+@media(max-width:700px){
+ .venue .award{display:inline-flex;vertical-align:middle;margin:0 0 0 12px}
+ #questions{display:block}
+ #questions img{width:min(100%,434px)}
+ #lake-controls button span,#hint{font-size:12px}
+}
+@media print{#lake-controls{display:none}button.mosaic-key{text-decoration:none}}

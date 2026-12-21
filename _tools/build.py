@@ -14,7 +14,7 @@ for p in papers:
     assert re.fullmatch('[a-z0-9-]+',p['id']) and p['topics'] and set(p['topics'])<=topics.keys()
     assert p['title'] and p['venue'] and status_of(p) in statuses.keys()-{'all'}
     assert 'Yi Chen' in p['authors']
-    for k in ['url','pdf','code','bib','data']:
+    for k in ['url','pdf','code','bib','data','arxiv']:
         if p.get(k):assert p[k].startswith('https://')
     if p.get('feature'):
         assert Path('images',p['figure']).is_file() and len(p['summary'])==2
@@ -33,11 +33,16 @@ def venue_text(p):
     status=status_of(p)
     if status in ('pre','report'):
         return T(*statuses[status])+' '+str(p['year'])
-    return esc(p['venue'])
+    award=p.get('award')
+    if not award:return esc(p['venue'])
+    badge={'Oral':'oral','Best Paper':'trophy','Highlight':'glint'}[award]
+    return esc(p['venue'])+f'<span class="award">{icon(badge)}{esc(award)}</span>'
 def title(p):
     return a(p['url'],esc(p['title'])) if p['url'] else esc(p['title'])
 def resources(p):
     labs={'url':('Paper','论文'),'pdf':('PDF','PDF'),'code':('Code','代码'),'data':('Dataset','数据'),'bib':('BibTeX','引用')}
+    if p.get('arxiv'):labs={'url':labs.pop('url'),'arxiv':('arXiv','arXiv'),**labs}
+    if p.get('url','').startswith('https://arxiv.org/'):labs['url']=('arXiv','arXiv')
     if p.get('url','').startswith('https://openreview.net/forum?'):labs['url']=('OpenReview','OpenReview')
     return ''.join(a(p[k],T(*v)+' ↗') for k,v in labs.items() if p.get(k))
 def diagram(p):
@@ -47,17 +52,24 @@ def diagram(p):
     return f'<span class="diagram">{"".join(icon(i) for i in (ids[0],"arrow",ids[1],"arrow",ids[2]))}</span><span class="caption">{T(*labels.get(p["id"],p["label"]))}</span>'
 def featured(p):
     key=p['id']
+    summary=T(*p['summary'])
+    extra=''
+    if key=='benchmark':
+        summary=summary.replace('1,294','<span class="mosaic-key">1,294</span>')
+        extra=f"""<figure id="questions" hidden><img src="assets/pixel/questions.png" width="217" height="97" alt="" loading="lazy"><figcaption>{T("One tile per expert-checked question and answer. There are 1,294 in this landscape.","每一格代表一组经专家核查的问答。整幅山水，共 1,294 格。")}</figcaption></figure>"""
     return f"""<article class="work" id="{key}">
     <a href="images/{esc(p['figure']).replace(' ','%20')}" class="figure {key}" data-figure>{diagram(p)}<span class="expand">{T("View figure","查看原图")} ⤢</span></a>
     <div><div class="venue">{venue_text(p)} <i>/</i> {T(*p['label'])}</div>
     <h3>{title(p)}</h3><div class="authors">{authors(p)}</div>
-    <p>{T(*p['summary'])}</p><div class="actions">{resources(p)}</div></div></article>"""
+    <p>{summary}</p>{extra}<div class="actions">{resources(p)}</div></div></article>"""
 def rank(p):return p['authors'].split('Yi Chen')[0].count(',')
 def entry(p):
     lead=int(not p.get('team') and (rank(p)==0 or 'Yi Chen*' in p['authors']))
     status=status_of(p)
+    alias=T('Formerly ','原名 ')+esc(p['alias']) if p.get('alias') else ''
+    if alias:alias=f'<div class="alias">{alias}</div>'
     return f"""<li data-topics="{' '.join(p['topics'])}" data-lead="{lead}" data-status="{status}">
-    <div class="venue">{venue_text(p)}</div><div><h3>{title(p)}</h3><div class="authors">{authors(p)}</div></div>
+    <div class="venue">{venue_text(p)}</div><div><h3>{title(p)}</h3>{alias}<div class="authors">{authors(p)}</div></div>
     <div class="actions">{resources(p) if p.get('url') else ''}</div></li>"""
 def select(key,lab,opts):
     options=''.join(f'<option value="{k}" data-en="{esc(v[0])}" data-zh="{v[1]}">{esc(v[0])}</option>' for k,v in opts.items())
@@ -72,10 +84,11 @@ def frame(body,sub=False):
     root='../' if sub else ''
     home=root+'index.html' if sub else ''
     program='#overview' if sub else 'adjuvant/index.html'
-    name='AI for Vaccine Adjuvant Design | Yi Chen' if sub else 'Yi Chen · 陈懿 | AI for Vaccine Adjuvant Design'
+    name='AI for Vaccine Adjuvant Design | Yi Chen' if sub else 'Yi Chen | AI for Vaccine Adjuvant Design'
     anchors=[(home+'#research-agenda','Research','研究方向'),(home+'#selected-work','Selected work','代表作'),(program,'Adjuvant','佐剂研究'),(home+'#publications','Publications','论文'),(home+'#service-contact','Background','经历')]
     nav=''.join(a(h,T(en,zh)) for h,en,zh in anchors)
     canonical='https://banjiuyufen.github.io/'+('adjuvant/' if sub else '')
+    extra='' if sub else '<script src="assets/pixel/lake.js?v=1" defer></script>'
     return f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -83,7 +96,7 @@ def frame(body,sub=False):
 <meta name="description" content="Yi Chen, PhD candidate at CASIA and Zhongguancun Academy. Research on vaccine adjuvant design, multimodal learning and verifiable reasoning.">
 <link rel="canonical" href="{canonical}"><link rel="icon" href="{root}assets/pixel/pc.svg">
 <link rel="preload" href="{root}assets/pixel/lake.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="{root}assets/pixel/site.css?v=3"><script src="{root}assets/pixel/site.js?v=2" defer></script>
+<link rel="stylesheet" href="{root}assets/pixel/site.css?v=4"><script src="{root}assets/pixel/site.js?v=3" defer></script>{extra}
 </head>
 <body id="overview"><div class="margins" aria-hidden="true"><div class="west"></div><div class="east"></div></div><a class="skip" href="#main-content">{T('Skip to content','跳到正文')}</a>
 <header><div class="wrap navbar">
@@ -101,13 +114,28 @@ def frame(body,sub=False):
 """
 links=''.join([a('mailto:'+email,icon('mail')+T('Email','邮箱')),a(scholar,T('Google Scholar','谷歌学术')+' ↗'),a(github,'GitHub ↗'),a('https://orcid.org/0009-0005-0720-6372','ORCID ↗'),a('https://www.researchgate.net/profile/Yi-Chen-287','ResearchGate ↗')])
 hero=f"""<section class="hero">
-<div class="intro"><div class="identity"><img class="portrait" src="images/ychen.jpg" alt="Yi Chen · 陈懿"><div>
-<h1>Yi Chen <span>陈懿</span></h1>
+<div class="intro"><div class="identity"><img class="portrait" src="images/ychen.jpg" alt="Yi Chen"><div>
+<h1>Yi Chen<span lang="zh-CN"> 陈懿</span></h1>
 <div class="role">{T('PhD Candidate · CASIA &amp; Zhongguancun Academy','博士研究生 · 中国科学院自动化研究所与中关村学院联合培养')}</div></div></div>
 <h2>{T('AI for Vaccine Adjuvant Design','人工智能与疫苗佐剂设计')}</h2>
 <p>{T('I study how AI can help design vaccine adjuvants and how we can check the reasoning behind each proposal against published evidence. My advisor is Prof. '+prof+'.','我研究如何用人工智能辅助疫苗佐剂设计，以及如何依据文献逐步核查设计方案背后的推理。我在中国科学院自动化研究所攻读博士学位，导师为'+profzh+'研究员。')}</p>
 <div class="contacts">{links}</div></div>
-<img class="scene" src="assets/pixel/lake.png" width="244" height="156" alt="">
+<div class="scene">
+<img id="landscape" src="assets/pixel/lake.png" width="244" height="156" alt="">
+<div id="lake-controls" hidden>
+<button id="sun" type="button" aria-pressed="false">{T('Sunset / moonrise','日落 / 月升')}</button>
+<button id="tower" type="button" aria-pressed="false">{T('Harmonica · play / stop','口琴 · 播放或停止')}</button>
+<button id="boat" type="button">{T('A bite?','鱼上钩了？')}</button>
+<button id="camera" type="button" aria-haspopup="dialog">{icon('camera')}{T('Take a photo','拍张照片')}</button>
+<div id="leap">{icon('trout')}</div><div id="tune" aria-hidden="true">♫</div>
+<div id="hint" role="status"></div>
+</div></div>
+<dialog id="photo" aria-labelledby="photo-title">
+<div class="dialogtop"><strong id="photo-title">{icon('camera')} 70–200 mm</strong><button type="button" id="photo-close">{T('Close','关闭')} ×</button></div>
+<canvas id="print" width="1300" height="920">{T('Pixel lake postcard','像素湖景明信片')}</canvas>
+<div class="lens"><button type="button" data-mm="70">70 mm</button><button type="button" data-mm="135">135 mm</button><button type="button" data-mm="200">200 mm</button>
+<a id="save-photo" download>{T('Save PNG','保存 PNG')} ↓</a></div>
+</dialog>
 </section>"""
 core=''.join(featured(p) for p in papers if p.get('feature')=='core')
 more=''.join(featured(p) for p in papers if p.get('feature')=='other')
@@ -147,7 +175,7 @@ updates=[
 ('2026.08','Our survey of scientific agents was accepted to TPAMI. SAVANT, ElementCheck and CL-OCR were accepted to EMNLP Findings.','科研智能体综述被 TPAMI 接收。SAVANT、ElementCheck 和 CL-OCR 被 EMNLP Findings 接收。'),
 ('2026.04','MR-ALIGN was accepted to ACL Findings.','MR-ALIGN 被 ACL Findings 接收。'),
 ('2026.03','Our study of learning with limited materials data was accepted to Materials Genome Engineering Advances.','材料科学中的数据受限学习研究被 Materials Genome Engineering Advances 接收。'),
-('2026.02','MeteorPred, ChartAgent and our work on vision-language model quantization were accepted to CVPR.','MeteorPred、ChartAgent 和视觉语言模型量化工作被 CVPR 接收。'),
+('2026.02','MeteorPred and our work on vision-language model quantization were accepted to CVPR, and ChartAgent to CVPR Findings.','MeteorPred 和视觉语言模型量化工作被 CVPR 接收，ChartAgent 被 CVPR Findings 接收。'),
 ('2026.01','Our adjuvant benchmark and adaptive patching work were accepted to ICLR. RANGER was accepted to ICRA.','佐剂评测基准与自适应图像分块研究被 ICLR 接收，RANGER 被 ICRA 接收。')]
 news=''.join(f'<div class="item"><time>{d}</time><div>{T(en,zh)}</div></div>' for d,en,zh in updates)
 filters=select('topic',('Research area','研究领域'),topics)+select('author',('Authorship','作者身份'),{'all':('All authorships','所有署名'),'lead':('First / co-first','第一或共同第一作者')})+select('status',('Publication status','发表状态'),{k:v for k,v in statuses.items() if k=='all' or any(status_of(p)==k for p in papers)})

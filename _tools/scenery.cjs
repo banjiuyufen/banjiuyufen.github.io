@@ -122,6 +122,7 @@ for(let j=0;j<85;j++){
  if(random(3)==0)rect(x,y-5,2,2,random(2)?gold:red)
 }
 png('lake')
+const lakePixels=buf
 
 // Independent margin tiles. Keep the inner edges transparent around the text.
 function slope(points,colour){
@@ -195,3 +196,73 @@ for(let [x,y,r] of [[26,31,3],[56,20,2],[72,39,4],[49,46,1],[85,13,1]]){
  if(r>2)rect(x-1,y-1,3,3,'e9c17b')
 }
 png('stars')
+
+// Moonrise. Reuse every ridge, window and ripple of the daytime drawing.
+function moonrise(day){
+ start(244,156)
+ seed=7417
+ const blues={
+  '192f39':'152137','21434a':'20314b','336060':'255064','50826e':'376075','9db082':'698992',
+  'd8c9a7':'93909c','e6d8b8':'c9b1a8','95b2a1':'576f90','b4c4a9':'80869a','62928a':'3e5574','86a895':'697a91',
+  '78aaa0':'2a4967','bcc89c':'67869c','568985':'183656','9ac7ac':'517895','c0d2a8':'70959c','649e95':'345879',
+  'f9bc65':'5f849f','ffdf95':'88acbf','fff6df':'c7e2d8','eea943':'ecd399','c15436':'984d46','863e30':'4d3546'
+ }
+ const sky=['202f50','293b64','354e75','45658a','71809e','a8939f','dfa58c']
+ for(let x=0;x<W;x++){
+  const t=(x-126)/112
+  const top=Math.round(6+66*t*t+14*t**4+3*Math.cos(t*11))
+  for(let y=Math.max(0,top);y<118;y++){
+   const level=Math.min(6,Math.floor((y+(random(5)-2))/14))
+   dot(x,y,sky[level])
+   if(y<66&&random(108)===0)dot(x,y,random(3)?'8197b3':light)
+  }
+ }
+ function star(x,y){
+  rect(x-1,y,3,1,'96afb9');rect(x,y-1,1,3,'96afb9');dot(x,y,paper)
+ }
+ // Seven stars and a crescent
+ for(let [x,y] of [[62,46],[71,41],[81,42],[90,38],[95,46],[107,43],[104,34],[172,32],[196,45]])star(x,y)
+ disk(128,49,21,'516b8b');disk(128,49,18,'748ba0')
+ for(let y=33;y<=65;y++)for(let x=112;x<=144;x++)
+  if((x-128)**2+(y-49)**2<=235)dot(x,y,(x-134)**2+(y-44)**2>212?'fff1bf':'4f6689')
+ cloud(147,59,35,'7489a0');cloud(49,66,49,'7b869d')
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const pixel=day.readUInt32BE(y*(W*4+1)+4*x+1)
+  if(!pixel)continue
+  const c=(pixel>>>8).toString(16).padStart(6,'0')
+  if(y<86 && (!(c in blues)||c===paper||c===dark&&y<44))continue
+  let tone=blues[c]||c
+  if(x>=163&&x<=193&&y>=49&&y<=105){
+   if(c===gold||c===light)tone=light
+   if(c===green)tone='72989d'
+  }
+  if(y>=112&&y<145&&c===gold)tone='d2dbca'
+  if(y>=115&&y<=125&&x>=101&&x<110&&c===paper)tone='ffdf95'
+  dot(x,y,tone)
+ }
+ for(let i=0;i<15;i++)rect(169+random(15),126+random(13),2+random(4),1,random(3)?'d89960':'ffda89')
+ for(let i=0;i<20;i++){
+  const x=random(2)?12+random(62):185+random(54)
+  dot(x,98+random(44),random(3)?'f9bf5e':'ffffad')
+ }
+ png('moon')
+}
+moonrise(lakePixels)
+
+// Each lit tile represents one checked question and answer, in no particular order.
+start(217,97)
+let count=0
+for(let y=0;y<24;y++)for(let x=0;x<54;x++){
+ if((x===0&&y===0)||(x===53&&y===23))continue
+ let c=['374f70','506889','8786a0','c69291','efa775','eac492'][Math.min(5,Math.floor(y/2))]
+ if(y<6&&random(12)===1)c=paper
+ if((x-29)**2+(y-9)**2<23)c=y<9?'fff2bf':'ffce60'
+ if(y>12-Math.abs(x-28)*.28+Math.sin(.6*x)*2)c='736389'
+ if(y>15-Math.abs(x-27)*.36+Math.cos(x*.55)*1.8)c='465675'
+ if(y>15)c=Math.abs(x-29)<2+(y-15)*.32+random(3)?[gold,light,paper][random(3)]:['55888f','73a4a3','40747f'][random(3)]
+ if(y>23-Math.abs(x-28)*.40+Math.cos(x*.4))c=y<16?'315961':'203f4d'
+ rect(x*4+1,y*4+1,3,3,c)
+ count++
+}
+if(count!==1294)throw Error('Unexpected question count')
+png('questions')

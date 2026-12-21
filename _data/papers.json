@@ -108,19 +108,21 @@
   {
     "id": "paper-6",
     "title": "ElementCheck: Complexity-Aware Long-Form Text Factuality Evaluation via Sentence Elements",
-    "authors": "Xinming Wang, Haoran Du, Yi Chen, et al.",
+    "authors": "Xinming Wang, Haoran Du, Yi Chen, Xueqing Chen, Jian Xu, Hong-Ming Yang, Han Hu, Yulong Chen, Cheng-Lin Liu, Xu-Yao Zhang",
     "venue": "EMNLP 2026 Findings",
     "year": 2026,
     "topics": [
       "language"
     ],
-    "url": "https://openreview.net/forum?id=dSm02notDw",
-    "layer": "methods"
+    "url": "https://aclanthology.org/2026.findings-emnlp.868/",
+    "layer": "methods",
+    "pdf": "https://aclanthology.org/2026.findings-emnlp.868.pdf",
+    "arxiv": "https://arxiv.org/abs/2608.26118"
   },
   {
     "id": "paper-7",
     "title": "Generation-Augmented Generation: A Plug-and-Play Framework for Private Knowledge Injection in Large Language Models",
-    "authors": "Rongji Li, Jian Xu, Yi Chen, et al.",
+    "authors": "Rongji Li, Jian Xu, Yi Chen, Xueqing Chen, Yisheng Yang, Jiayi Wang, Xingyu Chen, Chunyu Xie, Dawei Leng, Xu-Yao Zhang",
     "venue": "Preprint 2026",
     "year": 2026,
     "topics": [
@@ -143,51 +145,54 @@
   },
   {
     "id": "paper-9",
-    "title": "OpenFC: Learning Verification Policies for Open-Search Fact Checking",
-    "authors": "Xinming Wang, Kaixiang Qiu, Yansong Lin, Chunji Iv, Yi Chen, et al.",
+    "title": "OpenFC: Learning Verification Policies towards Open-Search Fact Checking",
+    "authors": "Xinming Wang, Kaixiang Qiu, Yansong Lin, Chunji Lv, Yi Chen, Boran Wang, Hong-Ming Yang, Xu-Yao Zhang",
     "venue": "Preprint 2026",
     "year": 2026,
     "topics": [
       "language"
     ],
-    "url": "",
+    "url": "https://arxiv.org/abs/2609.33579",
     "layer": "methods"
   },
   {
     "id": "paper-10",
     "title": "One Patch Doesn't Fit All: Adaptive Patching for Native-Resolution Multimodal Large Language Models",
-    "authors": "Wenzhuo Liu, Weijie Yin, Fei Zhu, Shijie Ma, Haiyang Guo, Yi Chen, et al.",
+    "authors": "Wenzhuo Liu, Weijie Yin, Fei Zhu, Shijie Ma, Haiyang Guo, Yi Chen, Xiao-Hui Li, Xiao Liang, Chao Feng, Cheng-Lin Liu",
     "venue": "ICLR 2026",
     "year": 2026,
     "topics": [
       "vision"
     ],
-    "url": "https://openreview.net/forum?id=six75YUGgS",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/2e936c33952e9370f863c0b0410c09c1-Abstract-Conference.html",
     "layer": "methods"
   },
   {
     "id": "paper-11",
     "title": "Fine-Grained Post-Training Quantization for Large Vision Language Models with Quantization-Aware Integrated Gradients",
-    "authors": "Ziwei Xiang, Fanhu Zeng, Hongjian Fang, Rui-Qi Wang, Renxing Chen, Yanan Zhu, Yi Chen, et al.",
+    "authors": "Ziwei Xiang, Fanhu Zeng, Hongjian Fang, Rui-Qi Wang, Renxing Chen, Yanan Zhu, Yi Chen, Peipei Yang, Xu-Yao Zhang",
     "venue": "CVPR 2026",
     "year": 2026,
     "topics": [
       "vision"
     ],
     "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Xiang_Fine-Grained_Post-Training_Quantization_for_Large_Vision_Language_Models_with_Quantization-Aware_CVPR_2026_paper.html",
-    "layer": "methods"
+    "layer": "methods",
+    "arxiv": "https://arxiv.org/abs/2603.17809"
   },
   {
     "id": "paper-12",
     "title": "MR-ALIGN: Meta-Reasoning Informed Factuality Alignment for Large Reasoning Models",
-    "authors": "Xinming Wang, Jian Xu, Bin Yu, Sheng Lian, Hongzhu Yi, Yi Chen, et al.",
+    "authors": "Xinming Wang, Jian Xu, Bin Yu, Sheng Lian, Yi Chen, Boran Wang, Yingjian Zhu, Hongzhu Yi, Hong-Ming Yang, Han Hu, Cheng-Lin Liu, Xu-Yao Zhang",
     "venue": "ACL 2026 Findings",
     "year": 2026,
     "topics": [
       "language"
     ],
-    "url": "https://arxiv.org/abs/2510.24794",
-    "layer": "methods"
+    "url": "https://aclanthology.org/2026.findings-acl.204/",
+    "layer": "methods",
+    "arxiv": "https://arxiv.org/abs/2510.24794",
+    "pdf": "https://aclanthology.org/2026.findings-acl.204.pdf"
   },
   {
     "id": "compression",
@@ -210,12 +215,13 @@
     ],
     "feature": "other",
     "code": "https://github.com/banjiuyufen/RecoverableCompression",
-    "layer": "methods"
+    "layer": "methods",
+    "arxiv": "https://arxiv.org/abs/2409.01179"
   },
   {
     "id": "paper-14",
     "title": "Sparsity Meets Similarity: Leveraging Long-Tail Distribution for Dynamic Optimized Token Representation in Multimodal Large Language Models",
-    "authors": "Yi Chen*, Gao-Tong Yu*, Jian Xu",
+    "authors": "Gaotong Yu*, Yi Chen*, Jian Xu",
     "venue": "Preprint 2024",
     "year": 2024,
     "topics": [
@@ -239,7 +245,7 @@
   {
     "id": "paper-16",
     "title": "A Synergistic Strategy for Data-Constrained Deep Learning in Materials Science",
-    "authors": "Chun Ting Shao*, Yi Chen*, Shan Man Song, et al.",
+    "authors": "Chun Ting Shao*, Yi Chen*, Shan Man Song, Jian Xu, Peipei Yang, Qing Bo Yan, Gang Su",
     "venue": "MGE Advances 2026",
     "year": 2026,
     "topics": [
@@ -252,38 +258,42 @@
     "id": "paper-17",
     "title": "RANGER: A Monocular Zero-Shot Semantic Navigation Framework through Visual Contextual Adaptation",
     "authors": "Ming-Ming Yu, Yi Chen, Börje F. Karlsson, Wenjun Wu",
-    "venue": "ICRA 2026 · Oral",
+    "venue": "ICRA 2026",
     "year": 2026,
     "topics": [
       "vision"
     ],
     "url": "https://arxiv.org/abs/2512.24212",
-    "layer": "applications"
+    "layer": "applications",
+    "award": "Oral"
   },
   {
     "id": "paper-18",
     "title": "ChartAgent: A Chart Understanding Framework with Tool Integrated Reasoning",
-    "authors": "Boran Wang, Xinming Wang, Yi Chen, et al.",
-    "venue": "CVPR 2026",
+    "authors": "Boran Wang, Xinming Wang, Yi Chen, Xiang Li, Jian Xu, Jing Yuan, Cheng-Lin Liu",
+    "venue": "CVPR 2026 Findings",
     "year": 2026,
     "topics": [
       "language",
       "vision"
     ],
-    "url": "https://arxiv.org/abs/2512.14040",
-    "layer": "applications"
+    "url": "https://doi.org/10.1109/CVPRF71909.2026.00270",
+    "layer": "applications",
+    "arxiv": "https://arxiv.org/abs/2512.14040"
   },
   {
     "id": "paper-19",
     "title": "VAGU & GtS: LLM-Based Benchmark and Framework for Joint Video Anomaly Grounding and Understanding",
-    "authors": "Shibo Gao, Peipei Yang, Yi Chen, et al.",
+    "authors": "Shibo Gao, Peipei Yang, Yangyang Liu, Yi Chen, Han Zhu, Xu-Yao Zhang, Linlin Huang",
     "venue": "AAAI 2026",
     "year": 2026,
     "topics": [
       "vision"
     ],
-    "url": "https://arxiv.org/abs/2507.21507",
-    "layer": "applications"
+    "url": "https://ojs.aaai.org/index.php/AAAI/article/view/42412",
+    "layer": "applications",
+    "arxiv": "https://arxiv.org/abs/2507.21507",
+    "pdf": "https://ojs.aaai.org/index.php/AAAI/article/download/42412/46373"
   },
   {
     "id": "paper-20",
@@ -300,50 +310,55 @@
   {
     "id": "paper-21",
     "title": "MeteorPred: A Meteorological Multimodal Large Model and Dataset for Severe Weather Event Prediction",
-    "authors": "Shuo Tang, Jian Xu, Jiadong Zhang, Yi Chen, et al.",
-    "venue": "CVPR 2026 · Highlight",
+    "authors": "Shuo Tang, Jian Xu, Jiadong Zhang, Yi Chen, Qizhao Jin, Lingdong Shen, Cheng-Lin Liu, Shiming Xiang",
+    "venue": "CVPR 2026",
     "year": 2026,
     "topics": [
       "science"
     ],
     "url": "https://arxiv.org/abs/2508.06859",
-    "layer": "applications"
+    "layer": "applications",
+    "award": "Highlight"
   },
   {
     "id": "paper-22",
     "title": "CL-OCR: Fusing Layout Analysis and Adapting Recognition for Document Parsing in the Wild",
-    "authors": "Haijie Yuan, Yiming Zhang, Dekang Ran, Yi Chen, et al.",
+    "authors": "Haijie Yuan, Yiming Zhang, Dekang Ran, Yi Chen, Xinming Wang, Jun Cao, Wenzhuo Liu, Xiao-Hui Li, Fei Zhu, Fei Yin, Cheng-Lin Liu",
     "venue": "EMNLP 2026 Findings",
     "year": 2026,
     "topics": [
       "pattern"
     ],
-    "url": "https://openreview.net/forum?id=E3p8ih8RS8",
-    "layer": "applications"
+    "url": "https://aclanthology.org/2026.findings-emnlp.1749/",
+    "layer": "applications",
+    "pdf": "https://aclanthology.org/2026.findings-emnlp.1749.pdf",
+    "code": "https://github.com/zlysm/CL-OCR"
   },
   {
     "id": "paper-23",
-    "title": "MapGPT: A Map-Centric Multimodal Model and Benchmark for Indoor Spatial Reasoning",
-    "authors": "MingMing Yu, Yu Bai, Yanghong Mei, Ziyi Bai, Yi Chen, Guiyu Zhao, Börje F. Karlsson, Wenjun Wu",
+    "title": "MURIS: A Map-Centric Multimodal Model and Benchmark for Indoor Spatial Reasoning",
+    "authors": "Ming-Ming Yu, Yu Bai, Yanghong Mei, Ziyi Bai, Yi Chen, Guiyu Zhao, Börje F. Karlsson, Wenjun Wu",
     "venue": "Preprint 2026",
     "year": 2026,
     "topics": [
       "vision"
     ],
-    "url": "https://openreview.net/forum?id=2bJ7NFrVFD",
-    "layer": "applications"
+    "url": "https://arxiv.org/abs/2611.41423",
+    "layer": "applications",
+    "alias": "MapGPT"
   },
   {
     "id": "paper-24",
     "title": "ManiNet: Manifold Network for Few-Shot Learning",
     "authors": "Ruiqi Wang, Hengcan Shi, Yi Chen, YaoNan Wang",
-    "venue": "AIHCIR 2025 · Best Paper",
+    "venue": "AIHCIR 2025",
     "year": 2025,
     "topics": [
       "pattern"
     ],
     "url": "https://doi.org/10.1109/AIHCIR67580.2025.11405062",
-    "layer": "applications"
+    "layer": "applications",
+    "award": "Best Paper"
   },
   {
     "id": "paper-25",
@@ -354,13 +369,14 @@
     "topics": [
       "pattern"
     ],
-    "url": "https://arxiv.org/abs/2410.02309",
-    "layer": "applications"
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/0e0df370cd1ce52c09bb5c1aa584625d-Abstract-Conference.html",
+    "layer": "applications",
+    "arxiv": "https://arxiv.org/abs/2410.02309"
   },
   {
     "id": "paper-26",
     "title": "The Evolution of Video Anomaly Detection: A Unified Framework from DNN to MLLM",
-    "authors": "Shibo Gao, Peipei Yang, Haiyang Guo, Yangyang Liu, Yi Chen, et al.",
+    "authors": "Shibo Gao, Peipei Yang, Haiyang Guo, Yangyang Liu, Yi Chen, Shuai Li, Han Zhu, Jian Xu, Xu-Yao Zhang, Linlin Huang",
     "venue": "Preprint 2025",
     "year": 2025,
     "topics": [
@@ -395,14 +411,14 @@
   },
   {
     "id": "paper-29",
-    "title": "The Hitchhiker's Guide to Scientific Agents: A Journey Through the Cosmos of Research Automation",
-    "authors": "Xinming Wang, Aslan Feng, Jian Xu, Yi Chen, et al.",
+    "title": "The Hitchhiker's Guide to Autonomous Research: A Survey of Scientific Agents",
+    "authors": "Xinming Wang, Jian Xu, Sheng Lian, Yi Chen, Haiyang Guo, Fei Zhu, Yuanqi Shao, Minsi Ren, Hongzhu Yi, Aslan H. Feng, Hongming Yang, Tailin Wu, Han Hu, Shiming Xiang, Xu-Yao Zhang, Cheng-Lin Liu",
     "venue": "TPAMI 2026",
     "year": 2026,
     "topics": [
       "language"
     ],
-    "url": "https://www.techrxiv.org/users/951553/articles/1320864-the-hitchhiker-s-guide-to-autonomous-research-a-survey-of-scientific-agents",
+    "url": "https://doi.org/10.1109/TPAMI.2026.3721500",
     "layer": "applications"
   },
   {
