@@ -115,7 +115,7 @@ def frame(body,sub=False):
 links=''.join([a('mailto:'+email,icon('mail')+T('Email','邮箱')),a(scholar,T('Google Scholar','谷歌学术')+' ↗'),a(github,'GitHub ↗'),a('https://orcid.org/0009-0005-0720-6372','ORCID ↗'),a('https://www.researchgate.net/profile/Yi-Chen-287','ResearchGate ↗')])
 hero=f"""<section class="hero">
 <div class="intro"><div class="identity"><img class="portrait" src="images/ychen.jpg" alt="Yi Chen"><div>
-<h1>Yi Chen<span lang="zh-CN"> 陈懿</span></h1>
+<h1>Yi Chen <span lang="zh-CN">陈懿</span></h1>
 <div class="role">{T('PhD Candidate · CASIA &amp; Zhongguancun Academy','博士研究生 · 中国科学院自动化研究所与中关村学院联合培养')}</div></div></div>
 <h2>{T('AI for Vaccine Adjuvant Design','人工智能与疫苗佐剂设计')}</h2>
 <p>{T('I study how AI can help design vaccine adjuvants and how we can check the reasoning behind each proposal against published evidence. My advisor is Prof. '+prof+'.','我研究如何用人工智能辅助疫苗佐剂设计，以及如何依据文献逐步核查设计方案背后的推理。我在中国科学院自动化研究所攻读博士学位，导师为'+profzh+'研究员。')}</p>
