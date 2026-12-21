@@ -234,8 +234,9 @@
     "id": "paper-15",
     "title": "Balancing Invariance and Information Preservation in Single-Cell JEPA",
     "authors": "Minsi Ren, Yi Chen, Tingjun Hou, Zheng Wang, Tailin Wu, Yong He",
-    "venue": "Preprint 2026",
-    "year": 2026,
+    "venue": "ICLR 2027",
+    "year": 2027,
+    "news": {"month": "2026.12", "label": "Single-Cell JEPA"},
     "topics": [
       "science"
     ],
@@ -299,8 +300,9 @@
     "id": "paper-20",
     "title": "OmniMapNav: Map-Guided Multimodal Goal Navigation via Dual-Grounding Map Reading and Lightweight Semantic World Modeling",
     "authors": "MingMing Yu, Longteng Guo, Yanghong Mei, Yi Chen, Guiyu Zhao, Jiabin Lou, Rongtao Xu, Wenjun Wu, Jing Liu",
-    "venue": "Preprint 2026",
-    "year": 2026,
+    "venue": "ICLR 2027",
+    "year": 2027,
+    "news": {"month": "2026.12", "label": "OmniMapNav"},
     "topics": [
       "vision"
     ],
@@ -338,8 +340,9 @@
     "id": "paper-23",
     "title": "MURIS: A Map-Centric Multimodal Model and Benchmark for Indoor Spatial Reasoning",
     "authors": "Ming-Ming Yu, Yu Bai, Yanghong Mei, Ziyi Bai, Yi Chen, Guiyu Zhao, Börje F. Karlsson, Wenjun Wu",
-    "venue": "Preprint 2026",
-    "year": 2026,
+    "venue": "AAAI 2027",
+    "year": 2027,
+    "news": {"month": "2026.11", "label": "MURIS"},
     "topics": [
       "vision"
     ],
