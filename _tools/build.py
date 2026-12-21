@@ -173,23 +173,23 @@ def layer_panel(key,d):
 overview=f"""<div class="map"><div class="tree">{''.join(layer_button(k,d) for k,d in layers.items())}</div>
 <div id="agenda-path">{''.join(layer_panel(k,d) for k,d in layers.items())}</div></div>"""
 updates=[
-('2026.08','Our survey of scientific agents was accepted to TPAMI. SAVANT, ElementCheck and CL-OCR were accepted to EMNLP Findings.','科研智能体综述被 TPAMI 接收。SAVANT、ElementCheck 和 CL-OCR 被 EMNLP Findings 接收。'),
-('2026.04','MR-ALIGN was accepted to ACL Findings.','MR-ALIGN 被 ACL Findings 接收。'),
+('2026.08','Our survey of scientific agents was accepted to TPAMI. SAVANT, ElementCheck and CL-OCR were accepted to EMNLP 2026 Findings.','科研智能体综述被 TPAMI 接收。SAVANT、ElementCheck 和 CL-OCR 被 EMNLP 2026 Findings 接收。'),
+('2026.04','MR-ALIGN was accepted to ACL 2026 Findings.','MR-ALIGN 被 ACL 2026 Findings 接收。'),
 ('2026.03','Our study of learning with limited materials data was accepted to Materials Genome Engineering Advances.','材料科学中的数据受限学习研究被 Materials Genome Engineering Advances 接收。'),
-('2026.02','MeteorPred and our work on vision-language model quantization were accepted to CVPR, and ChartAgent to CVPR Findings.','MeteorPred 和视觉语言模型量化工作被 CVPR 接收，ChartAgent 被 CVPR Findings 接收。'),
-('2026.01','Our adjuvant benchmark and adaptive patching work were accepted to ICLR. RANGER was accepted to ICRA.','佐剂评测基准与自适应图像分块研究被 ICLR 接收，RANGER 被 ICRA 接收。')]
-# Group dated acceptance notices by conference, using the catalogue's links and venue.
+('2026.02','MeteorPred and our work on vision-language model quantization were accepted to CVPR 2026. ChartAgent was accepted to CVPR 2026 Findings.','MeteorPred 和视觉语言模型量化工作被 CVPR 2026 接收，ChartAgent 被 CVPR 2026 Findings 接收。'),
+('2026.01','Our adjuvant benchmark and adaptive patching work were accepted to ICLR 2026. RANGER was accepted to ICRA 2026.','佐剂评测基准与自适应图像分块研究被 ICLR 2026 接收，RANGER 被 ICRA 2026 接收。')]
+# Keep News in plain text. Paper links belong in Publications.
 notices={}
 for p in papers:
     if not p.get('news'):continue
     note=p['news']
     assert status_of(p)=='pub' and re.fullmatch(r'\d{4}\.(0[1-9]|1[0-2])',note['month'])
-    notices.setdefault((note['month'],p['venue']),[]).append(a(p['url'],esc(note['label'])))
+    notices.setdefault((note['month'],p['venue']),[]).append(esc(note['label']))
 for (month,venue),names in notices.items():
     en=', '.join(names[:-1])+' and '+names[-1] if len(names)>1 else names[0]
     zh='、'.join(names[:-1])+' 和 '+names[-1] if len(names)>1 else names[0]
     verb='were' if len(names)>1 else 'was'
-    updates.append((month,f'{en} {verb} accepted to {esc(venue)}.',f'{zh} 被 {esc(venue)} 录用。'))
+    updates.append((month,f'{en} {verb} accepted to {esc(venue)}.',f'{zh} 被 {esc(venue)} 接收。'))
 updates.sort(key=lambda row:row[0],reverse=True)
 news=''.join(f'<div class="item"><time>{d}</time><div>{T(en,zh)}</div></div>' for d,en,zh in updates)
 filters=select('topic',('Research area','研究领域'),topics)+select('author',('Authorship','作者身份'),{'all':('All authorships','所有署名'),'lead':('First / co-first','第一或共同第一作者')})+select('status',('Publication status','发表状态'),{k:v for k,v in statuses.items() if k=='all' or any(status_of(p)==k for p in papers)})
