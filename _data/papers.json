@@ -19,7 +19,8 @@
       "多模态模型能否回答佐剂研究中的开放式问题？我们整理了 1,294 组经专家核查的问答，并对佐剂研究任务进行了形式化描述。"
     ],
     "feature": "core",
-    "stage": 1
+    "stage": 1,
+    "layer": "adjuvant"
   },
   {
     "id": "savant",
@@ -44,7 +45,8 @@
     "code": "https://github.com/banjiuyufen/SAVANT",
     "pdf": "https://aclanthology.org/2026.findings-emnlp.369.pdf",
     "bib": "https://aclanthology.org/2026.findings-emnlp.369.bib",
-    "stage": 3
+    "stage": 3,
+    "layer": "adjuvant"
   },
   {
     "id": "flashback",
@@ -65,7 +67,8 @@
       "When does a streaming vision-language model need earlier frames? FlashBack compares answers with and without access to visual history.",
       "流式视觉语言模型何时需要回看历史画面？FlashBack 比较模型在有无历史信息时的回答，分析记忆何时有帮助、何时会带来干扰。"
     ],
-    "feature": "other"
+    "feature": "other",
+    "layer": "methods"
   },
   {
     "id": "vistopo",
@@ -86,7 +89,8 @@
       "VisTopo uses relationships between objects to help a model locate the region described in a prompt.",
       "VisTopo 通过物体之间的空间关系，帮助模型在弱监督条件下定位文字所指的区域。"
     ],
-    "feature": "other"
+    "feature": "other",
+    "layer": "methods"
   },
   {
     "id": "paper-5",
@@ -98,7 +102,8 @@
       "vision",
       "science"
     ],
-    "url": ""
+    "url": "",
+    "layer": "methods"
   },
   {
     "id": "paper-6",
@@ -109,7 +114,8 @@
     "topics": [
       "language"
     ],
-    "url": "https://openreview.net/forum?id=dSm02notDw"
+    "url": "https://openreview.net/forum?id=dSm02notDw",
+    "layer": "methods"
   },
   {
     "id": "paper-7",
@@ -120,7 +126,8 @@
     "topics": [
       "language"
     ],
-    "url": "https://arxiv.org/abs/2601.08209"
+    "url": "https://arxiv.org/abs/2601.08209",
+    "layer": "methods"
   },
   {
     "id": "paper-8",
@@ -131,7 +138,8 @@
     "topics": [
       "vision"
     ],
-    "url": ""
+    "url": "",
+    "layer": "methods"
   },
   {
     "id": "paper-9",
@@ -142,7 +150,8 @@
     "topics": [
       "language"
     ],
-    "url": ""
+    "url": "",
+    "layer": "methods"
   },
   {
     "id": "paper-10",
@@ -153,7 +162,8 @@
     "topics": [
       "vision"
     ],
-    "url": "https://openreview.net/forum?id=six75YUGgS"
+    "url": "https://openreview.net/forum?id=six75YUGgS",
+    "layer": "methods"
   },
   {
     "id": "paper-11",
@@ -164,7 +174,8 @@
     "topics": [
       "vision"
     ],
-    "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Xiang_Fine-Grained_Post-Training_Quantization_for_Large_Vision_Language_Models_with_Quantization-Aware_CVPR_2026_paper.html"
+    "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Xiang_Fine-Grained_Post-Training_Quantization_for_Large_Vision_Language_Models_with_Quantization-Aware_CVPR_2026_paper.html",
+    "layer": "methods"
   },
   {
     "id": "paper-12",
@@ -175,7 +186,8 @@
     "topics": [
       "language"
     ],
-    "url": "https://arxiv.org/abs/2510.24794"
+    "url": "https://arxiv.org/abs/2510.24794",
+    "layer": "methods"
   },
   {
     "id": "compression",
@@ -197,7 +209,8 @@
       "压缩视觉序列后，根据文本提示找回与当前问题相关的视觉词元。"
     ],
     "feature": "other",
-    "code": "https://github.com/banjiuyufen/RecoverableCompression"
+    "code": "https://github.com/banjiuyufen/RecoverableCompression",
+    "layer": "methods"
   },
   {
     "id": "paper-14",
@@ -208,7 +221,8 @@
     "topics": [
       "vision"
     ],
-    "url": "https://arxiv.org/abs/2409.01162"
+    "url": "https://arxiv.org/abs/2409.01162",
+    "layer": "methods"
   },
   {
     "id": "paper-15",
@@ -219,7 +233,8 @@
     "topics": [
       "science"
     ],
-    "url": ""
+    "url": "",
+    "layer": "applications"
   },
   {
     "id": "paper-16",
@@ -230,7 +245,8 @@
     "topics": [
       "science"
     ],
-    "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/mgea.70065"
+    "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/mgea.70065",
+    "layer": "applications"
   },
   {
     "id": "paper-17",
@@ -241,7 +257,8 @@
     "topics": [
       "vision"
     ],
-    "url": "https://arxiv.org/abs/2512.24212"
+    "url": "https://arxiv.org/abs/2512.24212",
+    "layer": "applications"
   },
   {
     "id": "paper-18",
@@ -253,7 +270,8 @@
       "language",
       "vision"
     ],
-    "url": "https://arxiv.org/abs/2512.14040"
+    "url": "https://arxiv.org/abs/2512.14040",
+    "layer": "applications"
   },
   {
     "id": "paper-19",
@@ -264,7 +282,8 @@
     "topics": [
       "vision"
     ],
-    "url": "https://arxiv.org/abs/2507.21507"
+    "url": "https://arxiv.org/abs/2507.21507",
+    "layer": "applications"
   },
   {
     "id": "paper-20",
@@ -275,7 +294,8 @@
     "topics": [
       "vision"
     ],
-    "url": ""
+    "url": "",
+    "layer": "applications"
   },
   {
     "id": "paper-21",
@@ -286,7 +306,8 @@
     "topics": [
       "science"
     ],
-    "url": "https://arxiv.org/abs/2508.06859"
+    "url": "https://arxiv.org/abs/2508.06859",
+    "layer": "applications"
   },
   {
     "id": "paper-22",
@@ -297,7 +318,8 @@
     "topics": [
       "pattern"
     ],
-    "url": "https://openreview.net/forum?id=E3p8ih8RS8"
+    "url": "https://openreview.net/forum?id=E3p8ih8RS8",
+    "layer": "applications"
   },
   {
     "id": "paper-23",
@@ -308,7 +330,8 @@
     "topics": [
       "vision"
     ],
-    "url": ""
+    "url": "",
+    "layer": "applications"
   },
   {
     "id": "paper-24",
@@ -319,7 +342,8 @@
     "topics": [
       "pattern"
     ],
-    "url": "https://doi.org/10.1109/AIHCIR67580.2025.11405062"
+    "url": "https://doi.org/10.1109/AIHCIR67580.2025.11405062",
+    "layer": "applications"
   },
   {
     "id": "paper-25",
@@ -330,7 +354,8 @@
     "topics": [
       "pattern"
     ],
-    "url": "https://arxiv.org/abs/2410.02309"
+    "url": "https://arxiv.org/abs/2410.02309",
+    "layer": "applications"
   },
   {
     "id": "paper-26",
@@ -341,7 +366,8 @@
     "topics": [
       "vision"
     ],
-    "url": "https://arxiv.org/abs/2507.21649"
+    "url": "https://arxiv.org/abs/2507.21649",
+    "layer": "applications"
   },
   {
     "id": "paper-27",
@@ -352,7 +378,8 @@
     "topics": [
       "pattern"
     ],
-    "url": "https://link.springer.com/chapter/10.1007/978-3-031-78183-4_24"
+    "url": "https://link.springer.com/chapter/10.1007/978-3-031-78183-4_24",
+    "layer": "applications"
   },
   {
     "id": "paper-28",
@@ -363,7 +390,8 @@
     "topics": [
       "pattern"
     ],
-    "url": "https://link.springer.com/chapter/10.1007/978-3-031-70533-5_9"
+    "url": "https://link.springer.com/chapter/10.1007/978-3-031-70533-5_9",
+    "layer": "applications"
   },
   {
     "id": "paper-29",
@@ -374,7 +402,8 @@
     "topics": [
       "language"
     ],
-    "url": "https://www.techrxiv.org/users/951553/articles/1320864-the-hitchhiker-s-guide-to-autonomous-research-a-survey-of-scientific-agents"
+    "url": "https://www.techrxiv.org/users/951553/articles/1320864-the-hitchhiker-s-guide-to-autonomous-research-a-survey-of-scientific-agents",
+    "layer": "applications"
   },
   {
     "id": "paper-30",
@@ -385,6 +414,7 @@
     "topics": [
       "pattern"
     ],
-    "url": "https://link.springer.com/chapter/10.1007/978-3-031-41685-9_3"
+    "url": "https://link.springer.com/chapter/10.1007/978-3-031-41685-9_3",
+    "layer": "applications"
   }
 ]

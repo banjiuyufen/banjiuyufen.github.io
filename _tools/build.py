@@ -60,7 +60,7 @@ def frame(body,sub=False):
     home=root+'index.html' if sub else ''
     program='#overview' if sub else 'adjuvant/index.html'
     name='AI for Vaccine Adjuvant Design | Yi Chen' if sub else 'Yi Chen · 陈懿 | AI for Vaccine Adjuvant Design'
-    anchors=[(home+'#selected-work','Selected work','代表作'),(program,'Adjuvant','佐剂研究'),(home+'#research-agenda','Research','研究方向'),(home+'#publications','Publications','论文'),(home+'#service-contact','Background','经历')]
+    anchors=[(home+'#research-agenda','Research','研究方向'),(home+'#selected-work','Selected work','代表作'),(program,'Adjuvant','佐剂研究'),(home+'#publications','Publications','论文'),(home+'#service-contact','Background','经历')]
     nav=''.join(a(h,T(en,zh)) for h,en,zh in anchors)
     canonical='https://banjiuyufen.github.io/'+('adjuvant/' if sub else '')
     return f"""<!doctype html>
@@ -70,9 +70,9 @@ def frame(body,sub=False):
 <meta name="description" content="Yi Chen, PhD candidate at CASIA and Zhongguancun Academy. Research on vaccine adjuvant design, multimodal learning and verifiable reasoning.">
 <link rel="canonical" href="{canonical}"><link rel="icon" href="{root}assets/pixel/pc.svg">
 <link rel="preload" href="{root}assets/pixel/lake.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="{root}assets/pixel/site.css"><script src="{root}assets/pixel/site.js" defer></script>
+<link rel="stylesheet" href="{root}assets/pixel/site.css?v=2"><script src="{root}assets/pixel/site.js?v=2" defer></script>
 </head>
-<body id="overview"><a class="skip" href="#main-content">{T('Skip to content','跳到正文')}</a>
+<body id="overview"><div class="margins" aria-hidden="true"><div class="west"></div><div class="east"></div></div><a class="skip" href="#main-content">{T('Skip to content','跳到正文')}</a>
 <header><div class="wrap navbar">
 <a class="brand" href="{home}#overview">{icon('pc')}Yi Chen</a>
 <nav id="nav">{nav}</nav>
@@ -98,12 +98,38 @@ hero=f"""<section class="hero">
 </section>"""
 core=''.join(featured(p) for p in papers if p.get('feature')=='core')
 more=''.join(featured(p) for p in papers if p.get('feature')=='other')
-overview=f"""<div class="research"><div>
-<h3>{T('Vaccine adjuvant design','疫苗佐剂设计')}</h3>
-<p>{T('My work spans open-ended evaluation, domain-specific language models and neuro-symbolic verification. I am now studying how a model can reason from a design goal and give a derivation that another system can check.','我的研究从开放式评测、领域大模型延伸到神经符号验证。目前，我关注如何让模型从设计目标出发，给出可由独立系统核验的推导。')}</p>
-{a("adjuvant/index.html",T("Explore the research program","查看佐剂研究专题")+" →","textlink")}</div>
-<div><h3>{T('Multimodal learning','多模态学习')}</h3><p>{T('I study how models select visual evidence, represent spatial relations and use memory in streaming video.','我关注多模态模型如何选择视觉证据、表示空间关系，以及如何在流式视频中使用记忆。')}</p>
-<h3>{T('Other collaborations','其他合作研究')}</h3><p>{T('Scientific agents, materials and weather modeling, embodied navigation and online handwriting recognition.','科研智能体、材料与气象建模、具身导航和在线手写识别。')}</p></div></div>"""
+# Keep the intellectual role of each paper separate from its topical filters.
+layers={
+'adjuvant':{
+    'icon':'book','role':('Primary agenda','核心研究主线'),
+    'title':('AI for Vaccine Adjuvant Design','人工智能与疫苗佐剂设计'),
+    'intro':('Can a model propose a design and show which steps in its reasoning the evidence supports? I study both how to reason from a design goal and how to verify an existing proposal.','模型能否提出设计方案，并指出哪些推理步骤有据可查？我关注两个问题，一是从目标出发推导佐剂方案，二是核验已有方案的机制解释。'),
+    'path':[('Formalize','形式化'),('Benchmark','评测'),('Model','建模'),('Verify','核验'),('Design','设计推理')],
+    'links':[('adjuvant/index.html','Research program','佐剂研究专题'),('#selected-work','Selected work','代表作')]},
+'methods':{
+    'icon':'chip','role':('Technical foundation','方法基础'),
+    'title':('Structured Multimodal Modeling','结构化多模态建模'),
+    'intro':('What evidence does a model need to answer a question? I study how it selects visual tokens, locates objects through spatial relations and decides when to revisit earlier frames. These questions also arise when reading scientific figures.','回答一个问题需要哪些证据？我研究模型如何选择视觉词元、依据空间关系定位目标，以及判断何时需要回看历史画面。读懂科研图表也需要这些能力。'),
+    'path':[('Represent','高效表示'),('Ground','空间定位'),('Recall','记忆访问'),('Align','事实对齐')],
+    'links':[('#technical','Selected methods','方法代表作')]},
+'applications':{
+    'icon':'graph','role':('Broader applications','拓展应用'),
+    'title':('Science, Action &amp; Sequential Data','科学应用、具身智能与序列数据'),
+    'intro':('My earlier work on handwriting modeled the order and shape of pen strokes. In collaborations on materials, weather, navigation and scientific agents, I study how representations of structure guide prediction and action.','早期的在线手写识别工作关注笔画的形状和书写顺序。在材料、气象、具身导航和科研智能体等合作中，我继续探索如何用结构化表示支持预测和决策。'),
+    'path':[('Structure data','表示数据'),('Predict','预测'),('Act','行动'),('Transfer','跨领域迁移')],
+    'links':[]}}
+assert all(p.get('layer') in layers for p in papers)
+def layer_button(key,d):
+    return f"""<button type="button" class="layer" id="choose-{key}" aria-controls="detail-{key}" data-layer="{key}">{icon(d['icon'])}<span><small>{T(*d['role'])}</small><b>{T(*d['title'])}</b></span></button>"""
+def layer_panel(key,d):
+    steps=''.join(f'<li>{T(*pair)}</li>' for pair in d['path'])
+    links=''.join(a(h,T(en,zh)+' →','textlink') for h,en,zh in d['links'])
+    link=a('#papers-'+key,T('View papers','查看该方向论文')+' ↓','textlink group-jump')
+    return f"""<div id="detail-{key}" class="detail" aria-labelledby="choose-{key}" role="region">
+    <h3>{T(*d['title'])}</h3><p>{T(*d['intro'])}</p>
+    <ol class="trail">{steps}</ol><div class="actions">{links}{link}</div></div>"""
+overview=f"""<div class="map"><div class="tree">{''.join(layer_button(k,d) for k,d in layers.items())}</div>
+<div id="agenda-path">{''.join(layer_panel(k,d) for k,d in layers.items())}</div></div>"""
 updates=[
 ('2026.08','Our survey of scientific agents was accepted to TPAMI. SAVANT, ElementCheck and CL-OCR were accepted to EMNLP Findings.','科研智能体综述被 TPAMI 接收。SAVANT、ElementCheck 和 CL-OCR 被 EMNLP Findings 接收。'),
 ('2026.04','MR-ALIGN was accepted to ACL Findings.','MR-ALIGN 被 ACL Findings 接收。'),
@@ -112,19 +138,24 @@ updates=[
 ('2026.01','Our adjuvant benchmark and adaptive patching work were accepted to ICLR. RANGER was accepted to ICRA.','佐剂评测基准与自适应图像分块研究被 ICLR 接收，RANGER 被 ICRA 接收。')]
 news=''.join(f'<div class="item"><time>{d}</time><div>{T(en,zh)}</div></div>' for d,en,zh in updates)
 filters=select('topic',('Research area','研究领域'),topics)+select('author',('Authorship','作者身份'),{'all':('All authorships','所有署名'),'lead':('First / co-first','第一或共同第一作者')})+select('status',('Publication status','发表状态'),{'all':('All statuses','全部状态'),'pub':('Published / accepted','已发表或录用'),'pre':('Preprint','预印本')})
-listing=''.join(entry(p) for p in sorted(papers,key=lambda p:(-p['year'],rank(p))))
+def paper_group(key,d):
+    items=[p for p in papers if p['layer']==key]
+    rows=''.join(entry(p) for p in sorted(items,key=lambda p:(-p['year'],rank(p))))
+    return f"""<section class="group" id="papers-{key}"><div class="groupname">{icon(d['icon'])}<div><small>{T(*d['role'])}</small><h3>{T(*d['title'])}</h3></div><span class="tally">{len(items)}</span></div><ol>{rows}</ol></section>"""
+listing=''.join(paper_group(k,d) for k,d in layers.items())
 catalogue=f"""<form id="filters">{filters}<button class="control" type="reset">{T('Reset','重置')}</button></form>
 <div class="results"><output id="count" aria-live="polite"></output>{T('* Equal contribution','* 共同贡献')}</div>
-<ol id="list">{listing}</ol><p id="empty" hidden>{T('No papers match these filters. Try resetting them.','没有符合条件的论文，请重置筛选。')}</p>"""
+<div id="list">{listing}</div><p id="empty" hidden>{T('No papers match these filters. Try resetting them.','没有符合条件的论文，请重置筛选。')}</p>"""
 def panel(en,zh,rows):
     return '<div><h3>'+T(en,zh)+'</h3>'+''.join(f'<div class="item"><div>{date}</div><div>{T(e,z)}</div></div>' for date,e,z in rows)+'</div>'
 bio=panel('Education','教育经历',[(T('2024–Now','2024 至今'),'PhD candidate in Pattern Recognition and Intelligent Systems, MAIS, CASIA','中国科学院自动化研究所，模式识别与智能系统，博士在读'),('2021–2024','MS in Electronic Information, NLPR, CASIA','中国科学院自动化研究所，电子信息，硕士'),('2017–2021','Detection, Guidance and Control Technology, School of Space Science and Technology, Xidian University','西安电子科技大学空间科学与技术学院，探测制导与控制技术')])
 bio+=panel('Selected honors','荣誉与奖励',[('2026','ICML Gold Reviewer','ICML 金牌审稿人'),('2025','Academic Research Star, Zhongguancun Academy','北京中关村学院科研学术之星'),('2025','AIHCIR Best Paper Award','AIHCIR 最佳论文奖'),('2024','3rd place, ICDAR Multi-Font Group Recognition &amp; OCR Competition','ICDAR 多字体分组识别与 OCR 竞赛第三名')])
 bio+=panel('Academic service','学术服务',[(T('Journals','期刊审稿'),'IEEE TCSVT, TMLR','IEEE TCSVT、TMLR'),(T('Program committee','程序委员会'),'AAAI 2026, 2027','AAAI 2026、2027'),(T('Reviewer','会议审稿'),'ICLR 2026 &amp; 2027, CVPR 2026, ICML 2026, ECCV 2026','ICLR 2026、2027，CVPR、ICML、ECCV 2026')])
 bio+=f"""<div><h3>{T('Open source','开源贡献')}</h3><p>{T('Contributed Crystal Graph CNN to PaddleScience, including crystal data processing and graph network training.','为 PaddleScience 贡献晶体图卷积网络实现，包括晶体数据处理与图网络训练。')}</p>{a('https://github.com/PaddlePaddle/PaddleScience/pull/977','PaddleScience #977 ↗','textlink')}</div>"""
-index=hero+section('selected-work','Selected work','代表作',core,'folder',a('#publications',T('All publications','全部论文')+' ↓','textlink'))
-index+=section('research-agenda','Research','研究方向',overview,'graph')+section('news','News','研究进展',news,'star')
-index+=section('technical','More work','其他代表作',more,'chip')+section('publications','Publications','论文列表',catalogue,'book')
+index=hero+section('research-agenda','Research','研究方向',overview,'graph')
+index+=section('selected-work','Selected work','代表作',core,'folder',a('#publications',T('All publications','全部论文')+' ↓','textlink'))
+index+=section('news','News','研究进展',news,'star')
+index+=section('technical','Selected methods','方法代表作',more,'chip')+section('publications','Publications','论文列表',catalogue,'book')
 index+=section('service-contact','Background','学术经历','<div class="background">'+bio+'</div>','pc')
 
 

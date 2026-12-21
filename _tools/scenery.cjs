@@ -122,3 +122,76 @@ for(let j=0;j<85;j++){
  if(random(3)==0)rect(x,y-5,2,2,random(2)?gold:red)
 }
 png('lake')
+
+// Independent margin tiles. Keep the inner edges transparent around the text.
+function slope(points,colour){
+ for(let i=1;i<points.length;i++){
+  const [x,y]=points[i-1],[u,v]=points[i]
+  for(let j=x;j<u;j++){
+   const t=Math.round(y+(v-y)*(j-x)/(u-x))+(random(3)===0?1:0)
+   rect(j,t,1,H-t,colour)
+  }
+ }
+}
+function stone(x,y){
+ rect(x-4,y,9,4,'65837a');rect(x-3,y-1,7,2,'9eaf91')
+ rect(x+1,y+1,4,2,'526f68')
+}
+function observatory(x,y){
+ rect(x-12,y-2,25,3,'586e68')
+ disk(x,y-12,10,'547673');disk(x-1,y-12,9,'74998a')
+ rect(x-11,y-12,23,3,'446460')
+ rect(x+3,y-17,4,5,'52726a')
+ for(let j=0;j<15;j++)rect(x-2-j,y-16-Math.floor(j*.7),3,4,'38575b')
+ for(let j=0;j<14;j++)dot(x-2-j,y-16-Math.floor(j*.7),'abc0a4')
+ rect(x-18,y-27,4,5,'3e6164');rect(x-18,y-27,2,3,'d8a36b')
+ rect(x-11,y-10,23,8,'b07b54');rect(x-10,y-9,13,7,'e4bd84')
+ for(let z=-8;z<=10;z+=5){
+  rect(x+z,y-8,3,5,'775b4f');rect(x+z,y-8,2,4,light)
+ }
+}
+start(112,168)
+slope([[0,31],[13,42],[21,41],[32,55],[39,51],[51,71],[67,89],[74,85],[98,118],[111,131]],'e7e2ca')
+slope([[0,51],[22,67],[32,63],[51,96],[66,103],[84,132],[112,142]],'cad4bd')
+for(let j=0;j<18;j++)rect(random(81),92+random(34),6+random(20),1,'eaead6')
+slope([[0,84],[24,96],[46,91],[62,114],[83,128],[112,148]],'a7bcaa')
+for(let i=0;i<27;i++){let x=random(68);pine(x,114+Math.floor(x*.5),12+random(35),'779c8e','93af94')}
+slope([[0,104],[36,122],[54,116],[78,144],[112,155]],'70998b')
+for(const [x,y,h] of [[5,134,98],[20,145,89],[41,136,62],[29,143,56],[60,145,36],[51,139,32],[72,155,26]])pine(x,y,h,'385d59','4e796a')
+slope([[0,124],[25,130],[52,137],[80,153],[111,162]],'385d59')
+for(let i=0;i<35;i++){
+ let x=random(94),y=130+Math.floor(x*.35)+random(17)
+ bush(x,y,random(5)+2)
+ if(i%3===0)rect(x,y-5,2,2,i%2?gold:red)
+}
+png('pines')
+start(112,168)
+slope([[0,140],[17,121],[34,117],[50,87],[64,76],[76,85],[91,55],[112,39]],'e4e2cb')
+slope([[0,147],[24,132],[52,109],[72,104],[86,86],[93,88],[112,72]],'c3d2bc')
+for(let i=0;i<20;i++)rect(random(90),104+random(22),8+random(16),1,'e7e9d2')
+slope([[0,151],[22,138],[42,130],[63,117],[78,122],[112,99]],'94b4a2')
+for(let i=0;i<30;i++)pine(82+random(31),131,12+random(34),'618c7f','7ba08d')
+slope([[0,164],[20,150],[42,146],[56,127],[94,126],[112,132]],'52776a')
+observatory(76,127)
+for(let i=0;i<4;i++)stone(64-i*5,129+i*5)
+for(let j=0;j<35;j++){
+ let x=15+random(98),y=Math.max(131,170-x*.6)+random(11)
+ bush(x,y,2+random(5))
+}
+pine(107,158,86,dark,leaf);pine(99,158,49,dark,leaf)
+slope([[0,169],[38,157],[67,152],[91,146],[112,139]],dark)
+for(let i=0;i<18;i++)rect(20+random(90),148+random(21),2,2,random(2)?gold:pale)
+png('observatory')
+start(96,90)
+cloud(0,26,53,'eee0bd');cloud(46,46,35,'f1e6cc')
+for(let [x,y] of [[26,51],[38,59],[53,54]]){
+ rect(x,y,2,1,'7e9b8e');rect(x+4,y-1,2,1,'7e9b8e');dot(x+3,y,'7e9b8e');dot(x+2,y+1,'7e9b8e')
+}
+png('clouds')
+start(96,92)
+cloud(49,64,48,'eee0bd');cloud(25,72,20,'f2e7cb')
+for(let [x,y,r] of [[26,31,3],[56,20,2],[72,39,4],[49,46,1],[85,13,1]]){
+ rect(x-r,y,r*2+1,1,'ddb775');rect(x,y-r,1,r*2+1,'ddb775')
+ if(r>2)rect(x-1,y-1,3,3,'e9c17b')
+}
+png('stars')

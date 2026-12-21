@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import json,os
+from collections import Counter
 os.chdir(Path(__file__).resolve().parents[1])
 class Page(HTMLParser):
     def __init__(self,path):
@@ -10,6 +11,9 @@ class Page(HTMLParser):
         self.ids=set()
         self.links=[]
         self.rows=[]
+        self.layer=None
+        self.layers=Counter()
+        self.controls={}
         self.figures=[]
         self.feed(path.read_text('utf8'))
     def handle_starttag(self,tag,attrs):
@@ -17,10 +21,16 @@ class Page(HTMLParser):
         if 'id' in a:
             assert a['id'] not in self.ids,a['id']
             self.ids.add(a['id'])
-        if 'data-topics' in a:self.rows.append(a)
+        if 'data-layer' in a:self.controls[a['data-layer']]=a['aria-controls']
+        if a.get('class')=='group':self.layer=a['id'].removeprefix('papers-')
+        if 'data-topics' in a:
+            self.rows.append(a)
+            self.layers[self.layer]+=1
         if 'data-figure' in a:self.figures.append(a)
         for k in ('src','href'):
             if k in a:self.links.append(a[k])
+    def handle_endtag(self,tag):
+        if tag=='section':self.layer=None
 pages={p.resolve():Page(p) for p in map(Path,('index.html','adjuvant/index.html'))}
 for path,page in pages.items():
     for ref in page.links:
@@ -34,6 +44,10 @@ for path,page in pages.items():
 home=pages[Path('index.html').resolve()]
 data=json.loads(Path('_data/papers.json').read_text('utf8'))
 assert len(home.rows)==len(data)
+assert home.layers==Counter(p['layer'] for p in data)
+assert set(home.controls)==set(home.layers)
+for key,detail in home.controls.items():
+    assert detail in home.ids and '#papers-'+key in home.links
 assert len(home.figures)==sum(bool(p.get('feature')) for p in data)
 assert len({p['title'] for p in data})==len(data)
 assert sum(r['data-lead']=='1' for r in home.rows)==sum(p['authors'].startswith('Yi Chen') or 'Yi Chen*' in p['authors'] for p in data)

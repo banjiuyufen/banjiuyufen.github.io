@@ -23,6 +23,19 @@ function current(){
 window.addEventListener('hashchange',current);
 current();
 let zh=false;
+const layers=[...document.querySelectorAll('.layer')];
+function focusLayer(key){
+  for(const choice of layers){
+    const active=choice.dataset.layer===key;
+    choice.setAttribute('aria-pressed',String(active));
+    $(choice.getAttribute('aria-controls')).hidden=!active;
+  }
+}
+for(const choice of layers){
+  choice.onclick=()=>focusLayer(choice.dataset.layer);
+}
+focusLayer('adjuvant');
+const groups=[...document.querySelectorAll('#list .group')];
 const rows=[...document.querySelectorAll('#list li')];
 function filter(){
   if(!$('filters'))return;
@@ -35,6 +48,11 @@ function filter(){
     el.hidden=!ok;
     if(ok)n++;
   }
+  for(const group of groups){
+    const visible=group.querySelectorAll('li:not([hidden])').length;
+    group.hidden=!visible;
+    group.querySelector('.tally').textContent=visible;
+  }
   $('count').textContent=zh?'显示 '+n+' / '+rows.length+' 篇':n+' of '+rows.length+' papers';
   $('empty').hidden=n!==0;
 }
@@ -42,6 +60,22 @@ if($('filters')){
   $('filters').onchange=filter;
   $('filters').onreset=()=>queueMicrotask(filter);
   $('filters').onsubmit=e=>e.preventDefault();
+  for(const link of document.querySelectorAll('.group-jump')){
+    link.addEventListener('click',()=>{
+      $('filters').reset();
+      filter();
+    });
+  }
+  function revealGroup(){
+    const target=groups.find(group=>'#'+group.id===location.hash);
+    if(target?.hidden){
+      $('filters').reset();
+      filter();
+      target.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange',revealGroup);
+  window.addEventListener('pageshow',()=>{filter();revealGroup()});
 }
 const enTitle=document.title;
 function language(value){
