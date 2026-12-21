@@ -1,0 +1,58 @@
+/* Preserve the article layout when the icon becomes a button. */
+.watch-key{display:grid;place-items:center;position:relative;background:transparent;border:0;padding:0;cursor:pointer}
+.stage>.watch-key{width:64px;height:64px;background:#e9eddb;border:2px solid var(--ink);padding:10px;box-shadow:3px 3px var(--ink)}
+.stage>.watch-key .ico{width:100%;height:100%}
+.stage>.watch-key:after{content:"";position:absolute;right:3px;top:3px;width:3px;height:3px;background:#ac541b}
+.stage>.watch-key:is(:hover,:focus-visible,.lit):after{box-shadow:3px 0 #ac541b,-3px 0 #ac541b,0 3px #ac541b,0 -3px #ac541b;right:5px;top:5px}
+.watch-key:is(:hover,:focus-visible,.lit){background:#ffe2a0}
+h2 .watch-key:is(:hover,:focus-visible,.lit){box-shadow:0 0 0 4px #ffe2a0}
+#nightwatch{width:min(590px,94vw);max-width:94vw;box-shadow:6px 6px var(--ink);font-size:17px;line-height:1.5;color:var(--ink)}
+#nightwatch button{font:inherit;line-height:1.3;font-weight:650;cursor:pointer;color:inherit;background:#fffdf6;padding:9px 12px;border:2px solid var(--ink);min-height:44px;touch-action:manipulation}
+#nightwatch button:is(:hover,.nw-hit){background:var(--gold)}
+#nightwatch button:focus-visible,.watch-key:focus-visible{outline:3px solid var(--red);outline-offset:3px;z-index:1}
+.nw-bar,.nw-choices,.nw-tools,.nw-keys,.nw-log button{display:flex;align-items:center;gap:10px}
+.nw-bar{padding:6px 8px 6px 18px;background:var(--ink);color:var(--gold);justify-content:space-between;font-weight:700;white-space:pre}
+#nightwatch .nw-bar button{background:transparent;color:white;font-size:26px;padding:0;width:44px;border:0}
+#nightwatch .nw-bar button:is(:hover,:focus-visible){background:#30665d;outline-offset:-3px;outline-color:white}
+.nw-body{text-align:center;padding:clamp(14px,4vw,25px)}
+#watch-title{font-size:clamp(20px,5vw,26px);justify-content:center;letter-spacing:normal;margin:0 0 18px;line-height:1.3;outline:0}
+.nw-body p{margin:16px 0}
+.nw-game img{display:block;image-rendering:pixelated;width:100%;height:auto;margin:auto}
+.nw-game .nw-tower{max-width:352px}
+.nw-choices>button,.nw-keys>button{flex:1}
+.nw-tower~.nw-choices,.nw-log{display:grid;gap:8px}
+.nw-log button{width:100%;text-align:left}
+.nw-game .nw-log .ico{margin-right:6px}
+#nightwatch .nw-next button,#nightwatch .nw-hit{background:var(--gold)}
+#nightwatch .nw-next button:hover{background:#ffdc9e}
+.nw-body .nw-status{font-weight:650;color:var(--teal);margin-bottom:0}
+.nw-status:empty,.nw-next:empty{display:none}
+.nw-next{margin-top:14px}
+.nw-score{display:flex;justify-content:space-evenly;align-items:flex-end;padding:12px 0;min-height:138px;background:repeating-linear-gradient(0deg,#192b41 0 27px,#38465a 27px 29px);border:3px solid var(--ink)}
+.nw-score span{margin-bottom:calc(var(--note)*29px - 21px);display:grid;place-items:center;color:var(--ink);background:#fbf5db;font:24px var(--pixel);width:34px;height:34px;box-shadow:3px 3px #0a161e}
+#nightwatch .nw-keys button{font:24px var(--pixel);padding:13px;box-shadow:inset 0 -5px #ccb996}
+#nightwatch .nw-keys button:active{background:var(--gold);box-shadow:none}
+#nightwatch .nw-quiet{background:transparent;border:none;text-decoration:underline;font-size:15px;color:var(--teal);padding-bottom:0}
+.nw-map{display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,300px);margin:auto;background:#192b41;color:#f4eed9;padding:8px}
+.nw-map span{display:grid;align-items:center;font-size:38px;position:relative;grid-column:1;color:var(--gold)}
+.nw-map span:nth-child(2){grid-row:2}
+.nw-map span:after{content:"";width:22%;height:12.5%;position:absolute;right:0;background:var(--gold)}
+#nightwatch .nw-map button{background:#233c50;padding:0;border:0;box-shadow:inset 0 0 0 1px #456074;aspect-ratio:1;position:relative}
+#nightwatch .nw-map button:hover{background:#386657}
+#nightwatch .nw-map button:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
+.nw-map svg{display:block;width:100%;height:100%;margin:auto}
+.nw-map span svg{width:54%;height:auto}
+.nw-window{fill:#18324a}
+.nw-solved .nw-window{fill:#ffcc52}
+.nw-map.nw-solved{color:var(--gold)}
+.nw-room{position:relative}
+#nightwatch .nw-room button{position:absolute;left:24%;top:40%;width:22%;height:22%;padding:0;background:transparent;border:0}
+#nightwatch .nw-room button:focus-visible{outline-color:var(--gold)}
+.nw-tools{justify-content:center;flex-wrap:wrap;margin-top:16px}
+@media(max-width:700px){
+ .stage>.watch-key{width:48px;height:48px;padding:6px}
+ #nightwatch{font-size:16px}
+ #nightwatch .nw-tools button,#nightwatch .nw-choices button{padding:8px}
+ .nw-tools,.nw-choices{gap:6px}
+}
+@media print{.watch-key:after{display:none}}

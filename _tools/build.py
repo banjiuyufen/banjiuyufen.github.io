@@ -88,7 +88,8 @@ def frame(body,sub=False):
     anchors=[(home+'#research-agenda','Research','研究方向'),(home+'#selected-work','Selected work','代表作'),(program,'Adjuvant','佐剂研究'),(home+'#publications','Publications','论文'),(home+'#service-contact','Background','经历')]
     nav=''.join(a(h,T(en,zh)) for h,en,zh in anchors)
     canonical='https://banjiuyufen.github.io/'+('adjuvant/' if sub else '')
-    extra='' if sub else '<script src="assets/pixel/lake.js?v=1" defer></script>'
+    extra=('<link rel="stylesheet" href="../assets/pixel/nightwatch.css?v=1"><script src="../assets/pixel/nightwatch.js?v=1" defer></script>'
+           if sub else '<script src="assets/pixel/lake.js?v=1" defer></script>')
     return f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

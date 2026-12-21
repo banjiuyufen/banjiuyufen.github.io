@@ -246,8 +246,9 @@ function moonrise(day){
   dot(x,98+random(44),random(3)?'f9bf5e':'ffffad')
  }
  png('moon')
+ return buf
 }
-moonrise(lakePixels)
+const nightPixels=moonrise(lakePixels)
 
 // Each lit tile represents one checked question and answer, in no particular order.
 start(217,97)
@@ -266,3 +267,4 @@ for(let y=0;y<24;y++)for(let x=0;x<54;x++){
 }
 if(count!==1294)throw Error('Unexpected question count')
 png('questions')
+require('./nightwatch.cjs')({start,rect,dot,disk,png,random,lakePixels,nightPixels})
