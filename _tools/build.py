@@ -6,10 +6,14 @@ from icons import icon
 os.chdir(Path(__file__).resolve().parents[1])
 papers=json.loads(Path('_data/papers.json').read_text('utf8'))
 topics={'all':('All topics','全部方向'),'adjuvant':('Adjuvant design','佐剂设计'),'vision':('Multimodal AI','多模态智能'),'language':('Language & agents','语言与智能体'),'science':('Other AI for Science','其他科学应用'),'pattern':('Pattern recognition','模式识别')}
+statuses={'all':('All statuses','全部状态'),'pub':('Published / accepted','已发表或录用'),'pre':('Preprint','预印本'),'submitted':('Submitted','已投稿'),'ms':('Manuscript','稿件'),'report':('Technical report','技术报告')}
+def status_of(p):
+    return p.get('status','pre' if p['venue'].startswith('Preprint') else 'pub')
 assert len({p['id'] for p in papers})==len(papers)
 for p in papers:
     assert re.fullmatch('[a-z0-9-]+',p['id']) and p['topics'] and set(p['topics'])<=topics.keys()
-    assert 'Yi Chen' in p['authors'] and p['title'] and p['venue']
+    assert p['title'] and p['venue'] and status_of(p) in statuses.keys()-{'all'}
+    assert 'Yi Chen' in p['authors'] or (status_of(p)=='report' and not p['authors'])
     for k in ['url','pdf','code','bib','data']:
         if p.get(k):assert p[k].startswith('https://')
     if p.get('feature'):
@@ -26,6 +30,7 @@ def title(p):
     return a(p['url'],esc(p['title'])) if p['url'] else esc(p['title'])
 def resources(p):
     labs={'url':('Paper','论文'),'pdf':('PDF','PDF'),'code':('Code','代码'),'data':('Dataset','数据'),'bib':('BibTeX','引用')}
+    if p.get('url','').startswith('https://openreview.net/forum?'):labs['url']=('OpenReview','OpenReview')
     return ''.join(a(p[k],T(*v)+' ↗') for k,v in labs.items() if p.get(k))
 def diagram(p):
     seq={'benchmark':('book','message','check'),'savant':('graph','book','glass'),'flashback':('movie','chip','message'),'vistopo':('photo','graph','pin'),'compression':('photo','chip','photo')}
@@ -39,12 +44,16 @@ def featured(p):
     <div><div class="venue">{esc(p['venue'])} <i>/</i> {T(*p['label'])}</div>
     <h3>{title(p)}</h3><div class="authors">{authors(p)}</div>
     <p>{T(*p['summary'])}</p><div class="actions">{resources(p)}</div></div></article>"""
-def rank(p):return p['authors'].split('Yi Chen')[0].count(',')
+def rank(p):return p['authors'].split('Yi Chen')[0].count(',') if p['authors'] else float('inf')
 def entry(p):
     lead=int(rank(p)==0 or 'Yi Chen*' in p['authors'])
-    status='pre' if 'Preprint' in p['venue'] else 'pub'
+    status=status_of(p)
+    venue=esc(p['venue'])
+    if status in ('ms','report'):venue=T(*statuses[status])
+    if status=='submitted':venue+='<br>'+T(*statuses[status])
+    byline=f'<div class="authors">{authors(p)}</div>' if p['authors'] else ''
     return f"""<li data-topics="{' '.join(p['topics'])}" data-lead="{lead}" data-status="{status}">
-    <div class="venue">{esc(p['venue'])}</div><div><h3>{title(p)}</h3><div class="authors">{authors(p)}</div></div>
+    <div class="venue">{venue}</div><div><h3>{title(p)}</h3>{byline}</div>
     <div class="actions">{resources(p) if p.get('url') else ''}</div></li>"""
 def select(key,lab,opts):
     options=''.join(f'<option value="{k}" data-en="{esc(v[0])}" data-zh="{v[1]}">{esc(v[0])}</option>' for k,v in opts.items())
@@ -137,7 +146,7 @@ updates=[
 ('2026.02','MeteorPred, ChartAgent and our work on vision-language model quantization were accepted to CVPR.','MeteorPred、ChartAgent 和视觉语言模型量化工作被 CVPR 接收。'),
 ('2026.01','Our adjuvant benchmark and adaptive patching work were accepted to ICLR. RANGER was accepted to ICRA.','佐剂评测基准与自适应图像分块研究被 ICLR 接收，RANGER 被 ICRA 接收。')]
 news=''.join(f'<div class="item"><time>{d}</time><div>{T(en,zh)}</div></div>' for d,en,zh in updates)
-filters=select('topic',('Research area','研究领域'),topics)+select('author',('Authorship','作者身份'),{'all':('All authorships','所有署名'),'lead':('First / co-first','第一或共同第一作者')})+select('status',('Publication status','发表状态'),{'all':('All statuses','全部状态'),'pub':('Published / accepted','已发表或录用'),'pre':('Preprint','预印本')})
+filters=select('topic',('Research area','研究领域'),topics)+select('author',('Authorship','作者身份'),{'all':('All authorships','所有署名'),'lead':('First / co-first','第一或共同第一作者')})+select('status',('Publication status','发表状态'),{k:v for k,v in statuses.items() if k=='all' or any(status_of(p)==k for p in papers)})
 def paper_group(key,d):
     items=[p for p in papers if p['layer']==key]
     rows=''.join(entry(p) for p in sorted(items,key=lambda p:(-p['year'],rank(p))))

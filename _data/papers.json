@@ -228,13 +228,14 @@
     "id": "paper-15",
     "title": "Balancing Invariance and Information Preservation in Single-Cell JEPA",
     "authors": "Minsi Ren, Yi Chen, Tingjun Hou, Zheng Wang, Tailin Wu, Yong He",
-    "venue": "Preprint 2026",
-    "year": 2026,
+    "venue": "ICLR 2027",
+    "year": 2027,
     "topics": [
       "science"
     ],
-    "url": "",
-    "layer": "applications"
+    "url": "https://openreview.net/forum?id=iDT8UhdSkV",
+    "layer": "applications",
+    "status": "submitted"
   },
   {
     "id": "paper-16",
@@ -289,13 +290,14 @@
     "id": "paper-20",
     "title": "OmniMapNav: Map-Guided Multimodal Goal Navigation via Dual-Grounding Map Reading and Lightweight Semantic World Modeling",
     "authors": "MingMing Yu, Longteng Guo, Yanghong Mei, Yi Chen, Guiyu Zhao, Jiabin Lou, Rongtao Xu, Wenjun Wu, Jing Liu",
-    "venue": "Preprint 2026",
-    "year": 2026,
+    "venue": "ICLR 2027",
+    "year": 2027,
     "topics": [
       "vision"
     ],
-    "url": "",
-    "layer": "applications"
+    "url": "https://openreview.net/forum?id=H6YrYT7zC4",
+    "layer": "applications",
+    "status": "submitted"
   },
   {
     "id": "paper-21",
@@ -324,14 +326,15 @@
   {
     "id": "paper-23",
     "title": "MapGPT: A Map-Centric Multimodal Model and Benchmark for Indoor Spatial Reasoning",
-    "authors": "MingMing Yu, Yu Bai, Yanghong Mei, Ziyi Bai, Yi Chen, et al.",
-    "venue": "Preprint 2026",
-    "year": 2026,
+    "authors": "MingMing Yu, Yu Bai, Yanghong Mei, Ziyi Bai, Yi Chen, Guiyu Zhao, Börje F. Karlsson, Wenjun Wu",
+    "venue": "AAAI 2027",
+    "year": 2027,
     "topics": [
       "vision"
     ],
-    "url": "",
-    "layer": "applications"
+    "url": "https://openreview.net/forum?id=2bJ7NFrVFD",
+    "layer": "applications",
+    "status": "submitted"
   },
   {
     "id": "paper-24",
@@ -415,6 +418,59 @@
       "pattern"
     ],
     "url": "https://link.springer.com/chapter/10.1007/978-3-031-41685-9_3",
+    "layer": "applications"
+  },
+  {
+    "id": "immunodynamics",
+    "title": "An immunodynamics-guided adjuvant broadens immunity across viral variants",
+    "authors": "Yu Zhang, Lingjiao Zou, Dongshu Wang, Yi Chen, Xinming Wang, Qinming Cai, Wenjing Wang, Yuefeng Li, Wenxian Li, Chao Pan, Li Zhu, Ye Qiu, Xiaoyu Shao, Zequan Lv, Yishu Wang, Hongyi Liu, Xiangming Na, Wenqiang Sun, Xuyao Zhang, Qihui Wang, Guanghui Ma, Hua Yue",
+    "venue": "Manuscript",
+    "status": "ms",
+    "year": 2026,
+    "topics": [
+      "adjuvant"
+    ],
+    "url": "",
+    "layer": "adjuvant"
+  },
+  {
+    "id": "flowwriter",
+    "title": "FlowWriter: Online Handwritten Text Line Generation by Integrating Glyphs into Flow",
+    "authors": "Minsi Ren, Yan-Ming Zhang, Yi Chen, Jing-Yu Liu, Shivakumara Palaiahnakote, Cheng-Lin Liu",
+    "venue": "Manuscript",
+    "status": "ms",
+    "year": 2026,
+    "topics": [
+      "pattern"
+    ],
+    "url": "",
+    "layer": "applications"
+  },
+  {
+    "id": "rewinddiff",
+    "title": "RewindDiff: Parameter-Efficient Adaptation for Video Rewind from a Single Image",
+    "authors": "Jingyu Liu, Mingming Yu, Yuan Zhou, Yi Chen, Zihan Guan, Chaojun Ni, Xiaofeng Wang, Zheng Zhu",
+    "venue": "Manuscript",
+    "status": "ms",
+    "year": 2026,
+    "topics": [
+      "vision"
+    ],
+    "url": "",
+    "layer": "methods"
+  },
+  {
+    "id": "primitives",
+    "title": "Let LLMs Think, Let Primitives Act for Self-Evolving Embodied Manipulation",
+    "authors": "",
+    "venue": "Technical report",
+    "status": "report",
+    "year": 2026,
+    "topics": [
+      "language",
+      "vision"
+    ],
+    "url": "https://openreview.net/forum?id=zwzrvkHwit",
     "layer": "applications"
   }
 ]
