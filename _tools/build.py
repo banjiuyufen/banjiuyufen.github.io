@@ -83,7 +83,7 @@ def frame(body,sub=False):
 <meta name="description" content="Yi Chen, PhD candidate at CASIA and Zhongguancun Academy. Research on vaccine adjuvant design, multimodal learning and verifiable reasoning.">
 <link rel="canonical" href="{canonical}"><link rel="icon" href="{root}assets/pixel/pc.svg">
 <link rel="preload" href="{root}assets/pixel/lake.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="{root}assets/pixel/site.css?v=2"><script src="{root}assets/pixel/site.js?v=2" defer></script>
+<link rel="stylesheet" href="{root}assets/pixel/site.css?v=3"><script src="{root}assets/pixel/site.js?v=2" defer></script>
 </head>
 <body id="overview"><div class="margins" aria-hidden="true"><div class="west"></div><div class="east"></div></div><a class="skip" href="#main-content">{T('Skip to content','跳到正文')}</a>
 <header><div class="wrap navbar">
