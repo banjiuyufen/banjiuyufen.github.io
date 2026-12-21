@@ -1,0 +1,390 @@
+[
+  {
+    "id": "benchmark",
+    "title": "An Open-Ended Benchmark and Formal Framework for Adjuvant Research with MLLM",
+    "authors": "Yi Chen*, Yu Zhang*, Jian Xu, Hua Yue, Xinming Wang, Zequan Lyu, Xu-Yao Zhang, Wei Wei, Cheng-Lin Liu",
+    "venue": "ICLR 2026",
+    "year": 2026,
+    "topics": [
+      "adjuvant"
+    ],
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/c1397359f98b2f6b4e6b980dc7e935f8-Abstract-Conference.html",
+    "figure": "adj_bench.png",
+    "label": [
+      "Benchmark",
+      "开放式评测"
+    ],
+    "summary": [
+      "How well can multimodal models answer open-ended questions about vaccine adjuvants? We built a benchmark of 1,294 expert-verified questions and a formal description of adjuvant research tasks.",
+      "多模态模型能否回答佐剂研究中的开放式问题？我们整理了 1,294 组经专家核查的问答，并对佐剂研究任务进行了形式化描述。"
+    ],
+    "feature": "core",
+    "stage": 1
+  },
+  {
+    "id": "savant",
+    "title": "SAVANT: A Neuro-Symbolic Verification Framework for Adjuvant Design",
+    "authors": "Yi Chen, Yu Zhang, Jian Xu, Hua Yue, Xinming Wang, Zequan Lyu, Boran Wang, Hongyi Liu, Yan Wang, Peiyuan Cao, Xu-Yao Zhang, Wei Wei, Cheng-Lin Liu",
+    "venue": "EMNLP 2026 Findings",
+    "year": 2026,
+    "topics": [
+      "adjuvant"
+    ],
+    "url": "https://aclanthology.org/2026.findings-emnlp.369/",
+    "figure": "SAVANT.png",
+    "label": [
+      "Verification",
+      "机制核验"
+    ],
+    "summary": [
+      "SAVANT converts the reasoning behind an adjuvant proposal into claims that can be checked against the literature. It identifies which steps have support and where evidence is missing.",
+      "SAVANT 将佐剂方案背后的机制解释拆分成可核查的命题，逐步对照文献，标出有证据支持的环节和仍然缺少依据的环节。"
+    ],
+    "feature": "core",
+    "code": "https://github.com/banjiuyufen/SAVANT",
+    "pdf": "https://aclanthology.org/2026.findings-emnlp.369.pdf",
+    "bib": "https://aclanthology.org/2026.findings-emnlp.369.bib",
+    "stage": 3
+  },
+  {
+    "id": "flashback",
+    "title": "FlashBack: Knowing When to Remember in Streaming Vision-Language Models",
+    "authors": "Yi Chen, MingMing Yu, Rui-Qi Wang, Boran Wang, Xiaohang Cao, Chu Tang, Jingmin Chen, Jie Gu",
+    "venue": "Preprint 2026",
+    "year": 2026,
+    "topics": [
+      "vision"
+    ],
+    "url": "https://arxiv.org/abs/2610.01192",
+    "figure": "FlashBack.png",
+    "label": [
+      "Video memory",
+      "视频记忆"
+    ],
+    "summary": [
+      "When does a streaming vision-language model need earlier frames? FlashBack compares answers with and without access to visual history.",
+      "流式视觉语言模型何时需要回看历史画面？FlashBack 比较模型在有无历史信息时的回答，分析记忆何时有帮助、何时会带来干扰。"
+    ],
+    "feature": "other"
+  },
+  {
+    "id": "vistopo",
+    "title": "Topology-Aware Visual Prompts are Weakly Supervised Spatial Grounding Learners",
+    "authors": "Yi Chen, MingMing Yu, Boran Wang, Jie Gu, Chu Tang, Jingmin Chen, Rui-Qi Wang",
+    "venue": "Preprint 2026",
+    "year": 2026,
+    "topics": [
+      "vision"
+    ],
+    "url": "",
+    "figure": "VisTopo.png",
+    "label": [
+      "Spatial grounding",
+      "空间定位"
+    ],
+    "summary": [
+      "VisTopo uses relationships between objects to help a model locate the region described in a prompt.",
+      "VisTopo 通过物体之间的空间关系，帮助模型在弱监督条件下定位文字所指的区域。"
+    ],
+    "feature": "other"
+  },
+  {
+    "id": "paper-5",
+    "title": "AdjuvantChart: Benchmarking Multi-Panel Relational Understanding in Real-World Scientific Charts",
+    "authors": "Boran Wang, Xinming Wang, Yi Chen, Zequan Lyu, Jian Xu, Xiawei Yue, Xiang Li, Yu Zhang, Jing Yuan, Xu-Yao Zhang, Cheng-Lin Liu",
+    "venue": "Preprint 2026",
+    "year": 2026,
+    "topics": [
+      "vision",
+      "science"
+    ],
+    "url": ""
+  },
+  {
+    "id": "paper-6",
+    "title": "ElementCheck: Complexity-Aware Long-Form Text Factuality Evaluation via Sentence Elements",
+    "authors": "Xinming Wang, Haoran Du, Yi Chen, et al.",
+    "venue": "EMNLP 2026 Findings",
+    "year": 2026,
+    "topics": [
+      "language"
+    ],
+    "url": "https://openreview.net/forum?id=dSm02notDw"
+  },
+  {
+    "id": "paper-7",
+    "title": "Generation-Augmented Generation: A Plug-and-Play Framework for Private Knowledge Injection in Large Language Models",
+    "authors": "Rongji Li, Jian Xu, Yi Chen, et al.",
+    "venue": "Preprint 2026",
+    "year": 2026,
+    "topics": [
+      "language"
+    ],
+    "url": "https://arxiv.org/abs/2601.08209"
+  },
+  {
+    "id": "paper-8",
+    "title": "BioChartBench: A Benchmark for Structured Quantitative Extraction from Biomedical Charts",
+    "authors": "Zequan Lyu, Yu Zhang, Boran Wang, Yi Chen, et al.",
+    "venue": "Preprint 2026",
+    "year": 2026,
+    "topics": [
+      "vision"
+    ],
+    "url": ""
+  },
+  {
+    "id": "paper-9",
+    "title": "OpenFC: Learning Verification Policies for Open-Search Fact Checking",
+    "authors": "Xinming Wang, Kaixiang Qiu, Yansong Lin, Chunji Iv, Yi Chen, et al.",
+    "venue": "Preprint 2026",
+    "year": 2026,
+    "topics": [
+      "language"
+    ],
+    "url": ""
+  },
+  {
+    "id": "paper-10",
+    "title": "One Patch Doesn't Fit All: Adaptive Patching for Native-Resolution Multimodal Large Language Models",
+    "authors": "Wenzhuo Liu, Weijie Yin, Fei Zhu, Shijie Ma, Haiyang Guo, Yi Chen, et al.",
+    "venue": "ICLR 2026",
+    "year": 2026,
+    "topics": [
+      "vision"
+    ],
+    "url": "https://openreview.net/forum?id=six75YUGgS"
+  },
+  {
+    "id": "paper-11",
+    "title": "Fine-Grained Post-Training Quantization for Large Vision Language Models with Quantization-Aware Integrated Gradients",
+    "authors": "Ziwei Xiang, Fanhu Zeng, Hongjian Fang, Rui-Qi Wang, Renxing Chen, Yanan Zhu, Yi Chen, et al.",
+    "venue": "CVPR 2026",
+    "year": 2026,
+    "topics": [
+      "vision"
+    ],
+    "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Xiang_Fine-Grained_Post-Training_Quantization_for_Large_Vision_Language_Models_with_Quantization-Aware_CVPR_2026_paper.html"
+  },
+  {
+    "id": "paper-12",
+    "title": "MR-ALIGN: Meta-Reasoning Informed Factuality Alignment for Large Reasoning Models",
+    "authors": "Xinming Wang, Jian Xu, Bin Yu, Sheng Lian, Hongzhu Yi, Yi Chen, et al.",
+    "venue": "ACL 2026 Findings",
+    "year": 2026,
+    "topics": [
+      "language"
+    ],
+    "url": "https://arxiv.org/abs/2510.24794"
+  },
+  {
+    "id": "compression",
+    "title": "Recoverable Compression: A Multimodal Vision Token Recovery Mechanism Guided by Text Information",
+    "authors": "Yi Chen, Jian Xu, Xu-Yao Zhang, Wen-Zhuo Liu, Yang-Yang Liu, Cheng-Lin Liu",
+    "venue": "AAAI 2025",
+    "year": 2025,
+    "topics": [
+      "vision"
+    ],
+    "url": "https://ojs.aaai.org/index.php/AAAI/article/view/32229",
+    "figure": "Recoverable Compression.png",
+    "label": [
+      "Visual compression",
+      "视觉压缩"
+    ],
+    "summary": [
+      "A text-guided recovery mechanism brings back visual tokens relevant to the question after compression.",
+      "压缩视觉序列后，根据文本提示找回与当前问题相关的视觉词元。"
+    ],
+    "feature": "other",
+    "code": "https://github.com/banjiuyufen/RecoverableCompression"
+  },
+  {
+    "id": "paper-14",
+    "title": "Sparsity Meets Similarity: Leveraging Long-Tail Distribution for Dynamic Optimized Token Representation in Multimodal Large Language Models",
+    "authors": "Yi Chen*, Gao-Tong Yu*, Jian Xu.",
+    "venue": "Preprint 2024",
+    "year": 2024,
+    "topics": [
+      "vision"
+    ],
+    "url": "https://arxiv.org/abs/2409.01162"
+  },
+  {
+    "id": "paper-15",
+    "title": "Balancing Invariance and Information Preservation in Single-Cell JEPA",
+    "authors": "Minsi Ren, Yi Chen, Tingjun Hou, Zheng Wang, Tailin Wu, Yong He",
+    "venue": "Preprint 2026",
+    "year": 2026,
+    "topics": [
+      "science"
+    ],
+    "url": ""
+  },
+  {
+    "id": "paper-16",
+    "title": "A Synergistic Strategy for Data-Constrained Deep Learning in Materials Science",
+    "authors": "Chun Ting Shao*, Yi Chen*, Shan Man Song, et al.",
+    "venue": "MGE Advances 2026",
+    "year": 2026,
+    "topics": [
+      "science"
+    ],
+    "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/mgea.70065"
+  },
+  {
+    "id": "paper-17",
+    "title": "RANGER: A Monocular Zero-Shot Semantic Navigation Framework through Visual Contextual Adaptation",
+    "authors": "Ming-Ming Yu, Yi Chen, Börje F. Karlsson, Wenjun Wu.",
+    "venue": "ICRA 2026 · Oral",
+    "year": 2026,
+    "topics": [
+      "vision"
+    ],
+    "url": "https://arxiv.org/abs/2512.24212"
+  },
+  {
+    "id": "paper-18",
+    "title": "ChartAgent: A Chart Understanding Framework with Tool Integrated Reasoning",
+    "authors": "Boran Wang, Xinming Wang, Yi Chen, et al.",
+    "venue": "CVPR 2026",
+    "year": 2026,
+    "topics": [
+      "language",
+      "vision"
+    ],
+    "url": "https://arxiv.org/abs/2512.14040"
+  },
+  {
+    "id": "paper-19",
+    "title": "VAGU & GtS: LLM-Based Benchmark and Framework for Joint Video Anomaly Grounding and Understanding",
+    "authors": "Shibo Gao, Peipei Yang, Yi Chen, et al.",
+    "venue": "AAAI 2026",
+    "year": 2026,
+    "topics": [
+      "vision"
+    ],
+    "url": "https://arxiv.org/abs/2507.21507"
+  },
+  {
+    "id": "paper-20",
+    "title": "OmniMapNav: Map-Guided Multimodal Goal Navigation via Dual-Grounding Map Reading and Lightweight Semantic World Modeling",
+    "authors": "MingMing Yu, Longteng Guo, Yanghong Mei, Yi Chen, Guiyu Zhao, Jiabin Lou, Rongtao Xu, Wenjun Wu, Jing Liu",
+    "venue": "Preprint 2026",
+    "year": 2026,
+    "topics": [
+      "vision"
+    ],
+    "url": ""
+  },
+  {
+    "id": "paper-21",
+    "title": "MeteorPred: A Meteorological Multimodal Large Model and Dataset for Severe Weather Event Prediction",
+    "authors": "Shuo Tang, Jian Xu, Jiadong Zhang, Yi Chen, et al.",
+    "venue": "CVPR 2026 · Highlight",
+    "year": 2026,
+    "topics": [
+      "science"
+    ],
+    "url": "https://arxiv.org/abs/2508.06859"
+  },
+  {
+    "id": "paper-22",
+    "title": "CL-OCR: Fusing Layout Analysis and Adapting Recognition for Document Parsing in the Wild",
+    "authors": "Haijie Yuan, Yiming Zhang, Dekang Ran, Yi Chen, et al.",
+    "venue": "EMNLP 2026 Findings",
+    "year": 2026,
+    "topics": [
+      "pattern"
+    ],
+    "url": "https://openreview.net/forum?id=E3p8ih8RS8"
+  },
+  {
+    "id": "paper-23",
+    "title": "MapGPT: A Map-Centric Multimodal Model and Benchmark for Indoor Spatial Reasoning",
+    "authors": "MingMing Yu, Yu Bai, Yanghong Mei, Ziyi Bai, Yi Chen, et al.",
+    "venue": "Preprint 2026",
+    "year": 2026,
+    "topics": [
+      "vision"
+    ],
+    "url": ""
+  },
+  {
+    "id": "paper-24",
+    "title": "ManiNet: Manifold Network for Few-Shot Learning",
+    "authors": "Ruiqi Wang, Hengcan Shi, Yi Chen, YaoNan Wang.",
+    "venue": "AIHCIR 2025 · Best Paper",
+    "year": 2025,
+    "topics": [
+      "pattern"
+    ],
+    "url": "https://doi.org/10.1109/AIHCIR67580.2025.11405062"
+  },
+  {
+    "id": "paper-25",
+    "title": "Decoupling Layout from Glyph in Online Chinese Handwriting Generation",
+    "authors": "Min-Si Ren, Yan-Ming Zhang, Yi Chen.",
+    "venue": "ICLR 2025",
+    "year": 2025,
+    "topics": [
+      "pattern"
+    ],
+    "url": "https://arxiv.org/abs/2410.02309"
+  },
+  {
+    "id": "paper-26",
+    "title": "The Evolution of Video Anomaly Detection: A Unified Framework from DNN to MLLM",
+    "authors": "Shibo Gao, Peipei Yang, Haiyang Guo, Yangyang Liu, Yi Chen, et al.",
+    "venue": "Preprint 2025",
+    "year": 2025,
+    "topics": [
+      "vision"
+    ],
+    "url": "https://arxiv.org/abs/2507.21649"
+  },
+  {
+    "id": "paper-27",
+    "title": "Recognition of Online Handwritten Chinese Texts in Any Writing Direction via Stroke Classification Based Over-Segmentation",
+    "authors": "Yi Chen, Heng Zhang, Min-Si Ren, Cheng-Lin Liu.",
+    "venue": "ICPR 2024",
+    "year": 2024,
+    "topics": [
+      "pattern"
+    ],
+    "url": "https://link.springer.com/chapter/10.1007/978-3-031-78183-4_24"
+  },
+  {
+    "id": "paper-28",
+    "title": "Context-Aware Confidence Estimation for Rejection in Handwritten Chinese Text Recognition",
+    "authors": "Yang-Yang Liu, Yi Chen, Fei Yin, Cheng-Lin Liu.",
+    "venue": "ICDAR 2024",
+    "year": 2024,
+    "topics": [
+      "pattern"
+    ],
+    "url": "https://link.springer.com/chapter/10.1007/978-3-031-70533-5_9"
+  },
+  {
+    "id": "paper-29",
+    "title": "The Hitchhiker's Guide to Scientific Agents: A Journey Through the Cosmos of Research Automation",
+    "authors": "Xinming Wang, Aslan Feng, Jian Xu, Yi Chen, et al.",
+    "venue": "TPAMI 2026",
+    "year": 2026,
+    "topics": [
+      "language"
+    ],
+    "url": "https://www.techrxiv.org/users/951553/articles/1320864-the-hitchhiker-s-guide-to-autonomous-research-a-survey-of-scientific-agents"
+  },
+  {
+    "id": "paper-30",
+    "title": "Improved Learning for Online Handwritten Chinese Text Recognition with Convolutional Prototype Network",
+    "authors": "Yi Chen, Heng Zhang, Cheng-Lin Liu.",
+    "venue": "ICDAR 2023",
+    "year": 2023,
+    "topics": [
+      "pattern"
+    ],
+    "url": "https://link.springer.com/chapter/10.1007/978-3-031-41685-9_3"
+  }
+]
