@@ -6,14 +6,14 @@ from icons import icon
 os.chdir(Path(__file__).resolve().parents[1])
 papers=json.loads(Path('_data/papers.json').read_text('utf8'))
 topics={'all':('All topics','全部方向'),'adjuvant':('Adjuvant design','佐剂设计'),'vision':('Multimodal AI','多模态智能'),'language':('Language & agents','语言与智能体'),'science':('Other AI for Science','其他科学应用'),'pattern':('Pattern recognition','模式识别')}
-statuses={'all':('All statuses','全部状态'),'pub':('Published / accepted','已发表或录用'),'pre':('Preprint','预印本'),'submitted':('Submitted','已投稿'),'ms':('Manuscript','稿件'),'report':('Technical report','技术报告')}
+statuses={'all':('All statuses','全部状态'),'pub':('Published / accepted','已发表或录用'),'pre':('Preprint','预印本'),'report':('Technical report','技术报告')}
 def status_of(p):
     return p.get('status','pre' if p['venue'].startswith('Preprint') else 'pub')
 assert len({p['id'] for p in papers})==len(papers)
 for p in papers:
     assert re.fullmatch('[a-z0-9-]+',p['id']) and p['topics'] and set(p['topics'])<=topics.keys()
     assert p['title'] and p['venue'] and status_of(p) in statuses.keys()-{'all'}
-    assert 'Yi Chen' in p['authors'] or (status_of(p)=='report' and not p['authors'])
+    assert 'Yi Chen' in p['authors']
     for k in ['url','pdf','code','bib','data']:
         if p.get(k):assert p[k].startswith('https://')
     if p.get('feature'):
@@ -25,7 +25,15 @@ def a(href,name,cls=''):
 def section(id,name,zh,body,ico='folder',extra=''):
     return f'<section id="{id}" class="block"><div class="sectionbar"><h2>{icon(ico)}{T(name,zh)}</h2>{extra}</div>{body}</section>'
 def authors(p):
-    return re.sub(r'\bYi Chen\b\*?',r'<strong>\g<0></strong>',esc(p['authors']))
+    names=re.sub(r'\bYi Chen\b\*?',r'<strong>\g<0></strong>',esc(p['authors']))
+    if p.get('team'):
+        return esc(p['team'])+' '+T('(alphabetical order): ','（按字母顺序）：')+names
+    return names
+def venue_text(p):
+    status=status_of(p)
+    if status in ('pre','report'):
+        return T(*statuses[status])+' '+str(p['year'])
+    return esc(p['venue'])
 def title(p):
     return a(p['url'],esc(p['title'])) if p['url'] else esc(p['title'])
 def resources(p):
@@ -41,19 +49,15 @@ def featured(p):
     key=p['id']
     return f"""<article class="work" id="{key}">
     <a href="images/{esc(p['figure']).replace(' ','%20')}" class="figure {key}" data-figure>{diagram(p)}<span class="expand">{T("View figure","查看原图")} ⤢</span></a>
-    <div><div class="venue">{esc(p['venue'])} <i>/</i> {T(*p['label'])}</div>
+    <div><div class="venue">{venue_text(p)} <i>/</i> {T(*p['label'])}</div>
     <h3>{title(p)}</h3><div class="authors">{authors(p)}</div>
     <p>{T(*p['summary'])}</p><div class="actions">{resources(p)}</div></div></article>"""
-def rank(p):return p['authors'].split('Yi Chen')[0].count(',') if p['authors'] else float('inf')
+def rank(p):return p['authors'].split('Yi Chen')[0].count(',')
 def entry(p):
-    lead=int(rank(p)==0 or 'Yi Chen*' in p['authors'])
+    lead=int(not p.get('team') and (rank(p)==0 or 'Yi Chen*' in p['authors']))
     status=status_of(p)
-    venue=esc(p['venue'])
-    if status in ('ms','report'):venue=T(*statuses[status])
-    if status=='submitted':venue+='<br>'+T(*statuses[status])
-    byline=f'<div class="authors">{authors(p)}</div>' if p['authors'] else ''
     return f"""<li data-topics="{' '.join(p['topics'])}" data-lead="{lead}" data-status="{status}">
-    <div class="venue">{venue}</div><div><h3>{title(p)}</h3>{byline}</div>
+    <div class="venue">{venue_text(p)}</div><div><h3>{title(p)}</h3><div class="authors">{authors(p)}</div></div>
     <div class="actions">{resources(p) if p.get('url') else ''}</div></li>"""
 def select(key,lab,opts):
     options=''.join(f'<option value="{k}" data-en="{esc(v[0])}" data-zh="{v[1]}">{esc(v[0])}</option>' for k,v in opts.items())

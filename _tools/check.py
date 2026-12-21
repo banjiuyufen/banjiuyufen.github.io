@@ -50,5 +50,5 @@ for key,detail in home.controls.items():
     assert detail in home.ids and '#papers-'+key in home.links
 assert len(home.figures)==sum(bool(p.get('feature')) for p in data)
 assert len({p['title'] for p in data})==len(data)
-assert sum(r['data-lead']=='1' for r in home.rows)==sum(p['authors'].startswith('Yi Chen') or 'Yi Chen*' in p['authors'] for p in data)
+assert sum(r['data-lead']=='1' for r in home.rows)==sum(p['authors'].startswith('Yi Chen') or 'Yi Chen*' in p['authors'] for p in data if not p.get('team'))
 print('Static files, internal links, anchor IDs, SAVANT URLs, author flags, figures and catalogue OK.',len(home.rows),'papers.')

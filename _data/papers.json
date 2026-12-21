@@ -215,7 +215,7 @@
   {
     "id": "paper-14",
     "title": "Sparsity Meets Similarity: Leveraging Long-Tail Distribution for Dynamic Optimized Token Representation in Multimodal Large Language Models",
-    "authors": "Yi Chen*, Gao-Tong Yu*, Jian Xu.",
+    "authors": "Yi Chen*, Gao-Tong Yu*, Jian Xu",
     "venue": "Preprint 2024",
     "year": 2024,
     "topics": [
@@ -228,14 +228,13 @@
     "id": "paper-15",
     "title": "Balancing Invariance and Information Preservation in Single-Cell JEPA",
     "authors": "Minsi Ren, Yi Chen, Tingjun Hou, Zheng Wang, Tailin Wu, Yong He",
-    "venue": "ICLR 2027",
-    "year": 2027,
+    "venue": "Preprint 2026",
+    "year": 2026,
     "topics": [
       "science"
     ],
     "url": "https://openreview.net/forum?id=iDT8UhdSkV",
-    "layer": "applications",
-    "status": "submitted"
+    "layer": "applications"
   },
   {
     "id": "paper-16",
@@ -252,7 +251,7 @@
   {
     "id": "paper-17",
     "title": "RANGER: A Monocular Zero-Shot Semantic Navigation Framework through Visual Contextual Adaptation",
-    "authors": "Ming-Ming Yu, Yi Chen, Börje F. Karlsson, Wenjun Wu.",
+    "authors": "Ming-Ming Yu, Yi Chen, Börje F. Karlsson, Wenjun Wu",
     "venue": "ICRA 2026 · Oral",
     "year": 2026,
     "topics": [
@@ -290,14 +289,13 @@
     "id": "paper-20",
     "title": "OmniMapNav: Map-Guided Multimodal Goal Navigation via Dual-Grounding Map Reading and Lightweight Semantic World Modeling",
     "authors": "MingMing Yu, Longteng Guo, Yanghong Mei, Yi Chen, Guiyu Zhao, Jiabin Lou, Rongtao Xu, Wenjun Wu, Jing Liu",
-    "venue": "ICLR 2027",
-    "year": 2027,
+    "venue": "Preprint 2026",
+    "year": 2026,
     "topics": [
       "vision"
     ],
     "url": "https://openreview.net/forum?id=H6YrYT7zC4",
-    "layer": "applications",
-    "status": "submitted"
+    "layer": "applications"
   },
   {
     "id": "paper-21",
@@ -327,19 +325,18 @@
     "id": "paper-23",
     "title": "MapGPT: A Map-Centric Multimodal Model and Benchmark for Indoor Spatial Reasoning",
     "authors": "MingMing Yu, Yu Bai, Yanghong Mei, Ziyi Bai, Yi Chen, Guiyu Zhao, Börje F. Karlsson, Wenjun Wu",
-    "venue": "AAAI 2027",
-    "year": 2027,
+    "venue": "Preprint 2026",
+    "year": 2026,
     "topics": [
       "vision"
     ],
     "url": "https://openreview.net/forum?id=2bJ7NFrVFD",
-    "layer": "applications",
-    "status": "submitted"
+    "layer": "applications"
   },
   {
     "id": "paper-24",
     "title": "ManiNet: Manifold Network for Few-Shot Learning",
-    "authors": "Ruiqi Wang, Hengcan Shi, Yi Chen, YaoNan Wang.",
+    "authors": "Ruiqi Wang, Hengcan Shi, Yi Chen, YaoNan Wang",
     "venue": "AIHCIR 2025 · Best Paper",
     "year": 2025,
     "topics": [
@@ -351,7 +348,7 @@
   {
     "id": "paper-25",
     "title": "Decoupling Layout from Glyph in Online Chinese Handwriting Generation",
-    "authors": "Min-Si Ren, Yan-Ming Zhang, Yi Chen.",
+    "authors": "Min-Si Ren, Yan-Ming Zhang, Yi Chen",
     "venue": "ICLR 2025",
     "year": 2025,
     "topics": [
@@ -375,7 +372,7 @@
   {
     "id": "paper-27",
     "title": "Recognition of Online Handwritten Chinese Texts in Any Writing Direction via Stroke Classification Based Over-Segmentation",
-    "authors": "Yi Chen, Heng Zhang, Min-Si Ren, Cheng-Lin Liu.",
+    "authors": "Yi Chen, Heng Zhang, Min-Si Ren, Cheng-Lin Liu",
     "venue": "ICPR 2024",
     "year": 2024,
     "topics": [
@@ -387,7 +384,7 @@
   {
     "id": "paper-28",
     "title": "Context-Aware Confidence Estimation for Rejection in Handwritten Chinese Text Recognition",
-    "authors": "Yang-Yang Liu, Yi Chen, Fei Yin, Cheng-Lin Liu.",
+    "authors": "Yang-Yang Liu, Yi Chen, Fei Yin, Cheng-Lin Liu",
     "venue": "ICDAR 2024",
     "year": 2024,
     "topics": [
@@ -411,7 +408,7 @@
   {
     "id": "paper-30",
     "title": "Improved Learning for Online Handwritten Chinese Text Recognition with Convolutional Prototype Network",
-    "authors": "Yi Chen, Heng Zhang, Cheng-Lin Liu.",
+    "authors": "Yi Chen, Heng Zhang, Cheng-Lin Liu",
     "venue": "ICDAR 2023",
     "year": 2023,
     "topics": [
@@ -424,8 +421,7 @@
     "id": "immunodynamics",
     "title": "An immunodynamics-guided adjuvant broadens immunity across viral variants",
     "authors": "Yu Zhang, Lingjiao Zou, Dongshu Wang, Yi Chen, Xinming Wang, Qinming Cai, Wenjing Wang, Yuefeng Li, Wenxian Li, Chao Pan, Li Zhu, Ye Qiu, Xiaoyu Shao, Zequan Lv, Yishu Wang, Hongyi Liu, Xiangming Na, Wenqiang Sun, Xuyao Zhang, Qihui Wang, Guanghui Ma, Hua Yue",
-    "venue": "Manuscript",
-    "status": "ms",
+    "venue": "Preprint 2026",
     "year": 2026,
     "topics": [
       "adjuvant"
@@ -437,8 +433,7 @@
     "id": "flowwriter",
     "title": "FlowWriter: Online Handwritten Text Line Generation by Integrating Glyphs into Flow",
     "authors": "Minsi Ren, Yan-Ming Zhang, Yi Chen, Jing-Yu Liu, Shivakumara Palaiahnakote, Cheng-Lin Liu",
-    "venue": "Manuscript",
-    "status": "ms",
+    "venue": "Preprint 2026",
     "year": 2026,
     "topics": [
       "pattern"
@@ -450,8 +445,7 @@
     "id": "rewinddiff",
     "title": "RewindDiff: Parameter-Efficient Adaptation for Video Rewind from a Single Image",
     "authors": "Jingyu Liu, Mingming Yu, Yuan Zhou, Yi Chen, Zihan Guan, Chaojun Ni, Xiaofeng Wang, Zheng Zhu",
-    "venue": "Manuscript",
-    "status": "ms",
+    "venue": "Preprint 2026",
     "year": 2026,
     "topics": [
       "vision"
@@ -462,8 +456,8 @@
   {
     "id": "primitives",
     "title": "Let LLMs Think, Let Primitives Act for Self-Evolving Embodied Manipulation",
-    "authors": "",
-    "venue": "Technical report",
+    "authors": "Guan Huang, Guo Li, Jiangnan Shao, Jun Luo, Junjie Xie, Xiaoyu Tian, Xiaofeng Wang, Yanan Hao, Yi Chen, Yongkun Yang, Zhekai Wang, Zheng Zhu",
+    "venue": "Technical report 2026",
     "status": "report",
     "year": 2026,
     "topics": [
@@ -471,6 +465,19 @@
       "vision"
     ],
     "url": "https://openreview.net/forum?id=zwzrvkHwit",
+    "layer": "applications",
+    "team": "GigaHarness-r Team"
+  },
+  {
+    "id": "microfluidics",
+    "title": "An automated microfluidic workflow reveals pressure-history effects in time-resolved droplet measurements",
+    "authors": "Ruilin Haotian, Yi Chen, Ruyin Wang, Xuan Yan, Miaoting Li, Kazuma Mawatari",
+    "venue": "Preprint 2026",
+    "year": 2026,
+    "topics": [
+      "science"
+    ],
+    "url": "",
     "layer": "applications"
   }
 ]
